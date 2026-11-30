@@ -14,7 +14,7 @@ from rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 GEO = Namespace("http://www.opengis.net/ont/geosparql#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
-BASE = "https://lod-am.net/id/"
+BASE = "https://w3id.org/lod-am/id/"
 
 ttl, skip_csv, dburl = sys.argv[1:4]
 g = Graph().parse(ttl, format="turtle")
@@ -301,7 +301,7 @@ for kind, q in (("find", "SELECT x.id_uuid, l.zotero_key FROM cau.find x JOIN ca
                 ("analysis", "SELECT a.id_uuid, l.zotero_key FROM (SELECT id_uuid, literature_id FROM cau.chemical_analysis UNION ALL "
                              "SELECT id_uuid, literature_id FROM cau.lead_isotope_analysis) a JOIN cau.literature l USING (literature_id)")):
     exp = {(URIRef(f"{BASE}{kind}/{u}"), pub_by_key.get(k)) for u, k in sql(q)}
-    got = {(a, b) for a, b in g.subject_objects(CRM.P70i_is_documented_in) if f"/{kind}/" in str(a) and str(a).count("/") == 5}
+    got = {(a, b) for a, b in g.subject_objects(CRM.P70i_is_documented_in) if str(a).startswith(f"{BASE}{kind}/") and str(a)[len(BASE):].count("/") == 1}
     same(f"{kind} → publication (P70i)", exp, got)
 # Chronology systems name their source publication (dcterms:source, owner 2026-11-19)
 same("chronology → publication (dcterms:source)",

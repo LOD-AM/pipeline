@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GROUP = 6765723
 CACHE = ROOT / ".cache" / "zotero" / f"group-{GROUP}.json"
-BASE = "https://lod-am.net/id/"
+BASE = "https://w3id.org/lod-am/id/"
 FABIO_CLASS = {"journalArticle": "JournalArticle", "book": "Book", "bookSection": "BookChapter",
                "thesis": "Thesis", "conferencePaper": "ConferencePaper"}
 

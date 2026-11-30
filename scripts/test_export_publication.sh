@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 fail() { echo "FAIL $1"; cat "$T/out" 2>/dev/null; exit 1; }
-ID=https://lod-am.net/id
+ID=https://w3id.org/lod-am/id
 F=$ID/find/00000000-0000-4000-8000-000000000001
 X=$ID/analysis/00000000-0000-4000-8000-000000000002
 cat > "$T/g.ttl" <<TTL
