@@ -37,7 +37,7 @@ map:SiteNameAsReported a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT * FROM lodam_rdf.site WHERE name_iri IS NOT NULL" ] ;
     rr:subjectMap [ rr:column "name_iri" ; rr:class crm:E41_Appellation ] ;
     rr:predicateObjectMap [ rr:predicate crm:P2_has_type ;
-        rr:object <https://lod-am.net/id/name_as_reported> ] ;
+        rr:object <https://w3id.org/lod-am/id/name_as_reported> ] ;
     rr:predicateObjectMap [ rr:predicate crm:P190_has_symbolic_content ;
         rr:objectMap [ rr:column "as_reported" ] ] .
 
@@ -175,7 +175,7 @@ map:Culture a rr:TriplesMap ;
 map:Typology a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT * FROM lodam_rdf.typology" ] ;
     rr:subjectMap [ rr:column "concept_iri" ; rr:class crm:E55_Type, skos:Concept ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:object <https://lod-am.net/id/typology> ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:object <https://w3id.org/lod-am/id/typology> ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ;
         rr:objectMap [ rr:column "label_en" ; rr:language "en" ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ;
@@ -186,7 +186,7 @@ map:Typology a rr:TriplesMap ;
 map:TypologyTop a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT concept_iri FROM lodam_rdf.typology WHERE is_top" ] ;
     rr:subjectMap [ rr:column "concept_iri" ] ;
-    rr:predicateObjectMap [ rr:predicate skos:topConceptOf ; rr:object <https://lod-am.net/id/typology> ] .
+    rr:predicateObjectMap [ rr:predicate skos:topConceptOf ; rr:object <https://w3id.org/lod-am/id/typology> ] .
 
 map:TypologyCloseMatch a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT concept_iri, aat_iri FROM lodam_rdf.typology WHERE aat_match = 'closeMatch'" ] ;
@@ -228,14 +228,14 @@ map:Find a rr:TriplesMap ;
 map:FindOldIdentifier a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT old_iri, old FROM lodam_rdf.find WHERE old_iri IS NOT NULL" ] ;
     rr:subjectMap [ rr:column "old_iri" ; rr:class crm:E42_Identifier ] ;
-    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://lod-am.net/id/old_identifier> ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://w3id.org/lod-am/id/old_identifier> ] ;
     rr:predicateObjectMap [ rr:predicate crm:P190_has_symbolic_content ;
         rr:objectMap [ rr:column "old" ] ] .
 
 map:FindDrawing a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT drawing_iri, drawing FROM lodam_rdf.find WHERE drawing_iri IS NOT NULL" ] ;
     rr:subjectMap [ rr:column "drawing_iri" ; rr:class crm:E42_Identifier ] ;
-    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://lod-am.net/id/drawing_number> ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://w3id.org/lod-am/id/drawing_number> ] ;
     rr:predicateObjectMap [ rr:predicate crm:P190_has_symbolic_content ;
         rr:objectMap [ rr:column "drawing" ] ] .
 
@@ -317,7 +317,7 @@ map:MeasurementValue a rr:TriplesMap ;
 map:MeasurementNotDetected a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT measurement_iri FROM lodam_rdf.measurement WHERE not_detected" ] ;
     rr:subjectMap [ rr:column "measurement_iri" ; rr:class crm:E54_Dimension ] ;
-    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://lod-am.net/id/not_detected> ] .
+    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://w3id.org/lod-am/id/not_detected> ] .
 
 # --- Lead isotope ratios (knowledge-graph#14) -------------------------------------------------
 map:IsotopeOutput a rr:TriplesMap ;

@@ -83,6 +83,10 @@ the graph: say which triples change and why in the PR.
   the same results (graph `9dce1017…`, 0 violations, 2,097 warnings). `make test-fixture` check 4 compares both.
   Peak memory of a run is now `check_terms` (~0.8 GB). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
 
+- Base IRI on w3id.org (planning#53, 2026-11-30): views, mapping and scripts mint `https://w3id.org/lod-am/id/`;
+  every IRI changes, so the full graph's `canonical_sha256` changes on purpose (fixture: `32c70279…`, released file
+  = the old one with only the base replaced). Needs knowledge-graph's switch: `KG_COMMIT` moves with it.
+
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
 LOD-AM = Linked Open Data for Ancient Metallurgy, a one-person research project (https://lod-am.net).
@@ -96,7 +100,7 @@ LOD-AM = Linked Open Data for Ancient Metallurgy, a one-person research project 
 - `LOD-AM/ontologies`, `vocabularies`, `converter`: **superseded** by knowledge-graph; don't edit.
 
 Rules for every repo:
-- Base IRI `https://lod-am.net/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
+- Base IRI `https://w3id.org/lod-am/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
 - Work on a branch and open a PR to `main`; never push to `main`. Create issues, PRs or comments only when asked.
 - Domain/modelling decisions belong to the owner: raise them as `LOD-AM/planning` issues (label `modelling`) instead of deciding silently.
 - Never commit secrets (passwords, SMTP credentials, `.env`, `shiro.ini`).

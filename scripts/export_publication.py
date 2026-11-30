@@ -7,7 +7,7 @@ plus what those records point to; the rest of the database stays private.
 
 Selection, starting from the publication (found by its citation key, dcterms:identifier):
   1. seeds: every resource with crm:P70i_is_documented_in the publication (finds, analyses);
-  2. closure over outgoing links to LOD-AM resources (https://lod-am.net/id/...) and blank
+  2. closure over outgoing links to LOD-AM resources (https://w3id.org/lod-am/id/...) and blank
      nodes: parts, samples, measurements, features, sites, places, phases, cultures,
      chronology systems, types and their broader concepts, labs, identifiers, time-spans,
      the publication with its authors and journal, and the source publication of each
@@ -41,7 +41,7 @@ from rdflib.namespace import DCTERMS
 
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 CRMSCI = Namespace("http://www.cidoc-crm.org/extensions/crmsci/")
-BASE = "https://lod-am.net/id/"
+BASE = "https://w3id.org/lod-am/id/"
 SAMPLING_LINKS = (CRMSCI.O5_removed,)
 
 def local(node):

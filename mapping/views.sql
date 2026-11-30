@@ -1,7 +1,7 @@
 -- SQL views behind the R2RML mapping (mapping/lod-am.r2rml.ttl), issue ingest#14.
 -- The owner's rules (docs/decisions.md) live here, so the mapping stays a plain
 -- row-to-triples description. IRIs follow knowledge-graph CONVENTIONS.md (ingest#20):
--- https://lod-am.net/id/<kind>/<id_uuid>, helper nodes <record IRI>/<role>.
+-- https://w3id.org/lod-am/id/<kind>/<id_uuid>, helper nodes <record IRI>/<role>.
 -- Needs PostgreSQL 16 with PostGIS (geometry as WKT). Safe to run more than once.
 DROP SCHEMA IF EXISTS lodam_rdf CASCADE;
 CREATE SCHEMA lodam_rdf;
@@ -9,7 +9,7 @@ SET search_path = lodam_rdf, cau, public;
 
 -- Helpers -------------------------------------------------------------------
 CREATE FUNCTION iri(kind text, u uuid) RETURNS text IMMUTABLE LANGUAGE sql
-    AS $$ SELECT 'https://lod-am.net/id/' || kind || '/' || lower(u::text) $$;
+    AS $$ SELECT 'https://w3id.org/lod-am/id/' || kind || '/' || lower(u::text) $$;
 -- Trimmed text, NULL when empty.
 CREATE FUNCTION clean(t text) RETURNS text IMMUTABLE LANGUAGE sql
     AS $$ SELECT nullif(btrim(t), '') $$;
@@ -33,7 +33,7 @@ SELECT iri('site', s.id_uuid)                          AS site_iri,
        CASE WHEN clean(s.site_as_reported) IS NOT NULL THEN iri('site', s.id_uuid) || '/name_as_reported' END AS name_iri,
        clean(s.site_as_reported)                       AS as_reported,
        -- location certainty: a type on the place; codes from cau.location_certainty (= the vocabulary terms)
-       CASE WHEN s.site_location_certainty IS NOT NULL THEN 'https://lod-am.net/id/location_' || s.site_location_certainty END AS certainty_iri
+       CASE WHEN s.site_location_certainty IS NOT NULL THEN 'https://w3id.org/lod-am/id/location_' || s.site_location_certainty END AS certainty_iri
 FROM cau.site s
 LEFT JOIN cau.context_type si USING (context_type_id)
 LEFT JOIN cau.region r USING (region_id)

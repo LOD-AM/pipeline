@@ -5,7 +5,7 @@
 
 Prints whether the graphs are the same (as sets of triples, blank nodes compared canonically) and,
 if not, the removed and added triples grouped by the kind of record (the <kind> of
-https://lod-am.net/id/<kind>/<uuid>, else the subject's namespace) and the predicate, with up to N
+https://w3id.org/lod-am/id/<kind>/<uuid>, else the subject's namespace) and the predicate, with up to N
 example triples per group (default 3). Exit code: 0 the same, 1 different, 2 usage or parse error.
 
 Every schema round of the research database must give the same graph, except for the changes
@@ -20,7 +20,7 @@ from collections import defaultdict
 from rdflib import BNode, Graph, URIRef
 from rdflib.compare import to_canonical_graph
 
-ID = re.compile(r"https://lod-am\.net/id/([^/]+)/")
+ID = re.compile(r"https://w3id\.org/lod-am/id/([^/]+)/")
 
 
 def load(path):

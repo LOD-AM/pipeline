@@ -11,14 +11,14 @@ fail() { echo "FAIL $1"; cat "$T/out" 2>/dev/null; exit 1; }
 cmp_() { python3 scripts/compare_graphs.py "$@" > "$T/out" 2>&1; }
 cat > "$T/a.ttl" <<'TTL'
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://lod-am.net/id/site/00000000-0000-4000-8000-000000000001> rdfs:label "Testsite"@en .
-<https://lod-am.net/id/find/00000000-0000-4000-8000-000000000002> rdfs:label "Find 1"@en ;
+<https://w3id.org/lod-am/id/site/00000000-0000-4000-8000-000000000001> rdfs:label "Testsite"@en .
+<https://w3id.org/lod-am/id/find/00000000-0000-4000-8000-000000000002> rdfs:label "Find 1"@en ;
     rdfs:comment "fictional" .
 TTL
 cat > "$T/b.nt" <<'NT'
-<https://lod-am.net/id/find/00000000-0000-4000-8000-000000000002> <http://www.w3.org/2000/01/rdf-schema#comment> "fictional" .
-<https://lod-am.net/id/find/00000000-0000-4000-8000-000000000002> <http://www.w3.org/2000/01/rdf-schema#label> "Find 1"@en .
-<https://lod-am.net/id/site/00000000-0000-4000-8000-000000000001> <http://www.w3.org/2000/01/rdf-schema#label> "Testsite"@en .
+<https://w3id.org/lod-am/id/find/00000000-0000-4000-8000-000000000002> <http://www.w3.org/2000/01/rdf-schema#comment> "fictional" .
+<https://w3id.org/lod-am/id/find/00000000-0000-4000-8000-000000000002> <http://www.w3.org/2000/01/rdf-schema#label> "Find 1"@en .
+<https://w3id.org/lod-am/id/site/00000000-0000-4000-8000-000000000001> <http://www.w3.org/2000/01/rdf-schema#label> "Testsite"@en .
 NT
 cmp_ "$T/a.ttl" "$T/b.nt" && grep -q "the same graph" "$T/out" || fail "1: same triples"
 echo "ok 1 same triples, other order and syntax"
