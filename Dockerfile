@@ -26,7 +26,7 @@ FROM eclipse-temurin:17.0.21.1_2-jre@sha256:1c8ecf975c9b8e4f1b574af0489c244fec25
 
 # PostgreSQL 16 + PostGIS 3.6 (Debian trixie); materialize loads the dump into a throwaway cluster.
 # (16-3.5 is still Debian bullseye, whose PostgreSQL apt repository is gone.)
-FROM postgis/postgis:16-3.6@sha256:d07ce3f06f657b6516c7511412232e97174d7e9dcf4c9fe520109b682b44a201
+FROM postgis/postgis:16-3.7@sha256:c493152a135059753aef4d8db20c9c55a11aaeae0768e8d7710c23df47be89f2
 ARG KG_COMMIT=faac6b3f22ed3bf365c0560c4b46d2008252ad06
 ARG KG_REPO=https://github.com/LOD-AM/knowledge-graph
 
