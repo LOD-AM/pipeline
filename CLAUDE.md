@@ -86,6 +86,10 @@ the graph: say which triples change and why in the PR.
 - Base IRI on w3id.org (planning#53, 2026-11-30): views, mapping and scripts mint `https://w3id.org/lod-am/id/`;
   every IRI changes, so the full graph's `canonical_sha256` changes on purpose (fixture: `32c70279…`, released file
   = the old one with only the base replaced). Needs knowledge-graph's switch: `KG_COMMIT` moves with it.
+- Stable IRIs (planning#70, 2026-12-12): `literature.py` names every publication `pub/<literature.id_uuid>` (DOI only
+  `prism:doi`), authors/editors one string (`dc:creator`/`dc:contributor`), journal `prism:publicationName`; no person or
+  journal IRIs. `KG_COMMIT` moved with it (knowledge-graph `266fe48`): each alone fails the other's checks. The full
+  graph's `canonical_sha256` changes on purpose (fixture: `900fa268…`, 6,154 triples; only literature triples changed).
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
