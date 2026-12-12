@@ -5,6 +5,11 @@ The owner moved the LOD-AM entries into a public group library (no API key neede
 https://www.zotero.org/groups/6765723/lod-am/library. literature.zotero_key is the Zotero
 citation key (ingest#12). Patterns: knowledge-graph CONVENTIONS.md ("Literature").
 
+IRIs (LOD-AM/planning#70): every publication is <base>pub/<literature.id_uuid>, with or without a
+DOI (the DOI is prism:doi); a chapter's book is <publication>/book. Authors and editors are one
+string each (dc:creator, dc:contributor; "Family, Given; Family, Given" in Zotero's order, Zotero's
+"others" as a final "et al."), the journal is prism:publicationName: no person or journal resources.
+
 Offline: reads only the snapshot written by the fetch stage (scripts/fetch_zotero.py,
 `make fetch`) and never contacts Zotero (planning#5).
 
@@ -12,17 +17,15 @@ Writes (mode `map`, materialize stage: needed before the views are built)
   <out>/publication.csv  zotero_key,publication_iri: loaded into the build database, so the
                          R2RML views can link finds and analyses to their publication (P70i)
 Writes (mode `records`, enrich stage)
-  <out>/literature.ttl   FaBiO records (publication, persons, journals, containing books)
+  <out>/literature.ttl   FaBiO records (publications and the books that contain chapters)
 Usage: scripts/literature.py map|records <out dir> <psql command ...>
 Every citation key of the database must be in the group; the script fails otherwise.
 """
 import csv
-import hashlib
 import json
 import re
 import subprocess
 import sys
-import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,20 +34,33 @@ CACHE = ROOT / ".cache" / "zotero" / f"group-{GROUP}.json"
 BASE = "https://w3id.org/lod-am/id/"
 FABIO_CLASS = {"journalArticle": "JournalArticle", "book": "Book", "bookSection": "BookChapter",
                "thesis": "Thesis", "conferencePaper": "ConferencePaper"}
-
-
-def uid(kind, text):
-    """Deterministic uuid for things without a database row (persons, journals)."""
-    return f"{BASE}{kind}/{uuid.UUID(hashlib.md5(f'{kind}:{text}'.encode()).hexdigest())}"
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+OTHERS = ("others", "et al.", "u. a.")      # how Zotero entries say "and others"
 
 
 def lit(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ").strip() + '"'
 
 
-def pub_iri(d):
-    doi = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", (d.get("DOI") or "").strip(), flags=re.I)
-    return (f"https://doi.org/{doi}", doi) if doi else (f"{BASE}pub/{d['citationKey']}", None)
+def doi_of(d):
+    return re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", (d.get("DOI") or "").strip(), flags=re.I)
+
+
+def names(creators, kind):
+    """The creators of one kind (author, editor) as one string in Zotero's order, or None."""
+    out, others = [], False
+    for c in creators:
+        if c.get("creatorType") != kind:
+            continue
+        fam = (c.get("lastName") or c.get("name") or "").strip()
+        giv = (c.get("firstName") or "").strip()
+        if fam.lower() in OTHERS and not giv:
+            others = True
+        elif fam:
+            out.append(f"{fam}, {giv}" if giv else fam)
+    if not out:
+        return None
+    return "; ".join(out + (["et al."] if others else []))
 
 
 def main(mode, out, psql):
@@ -53,28 +69,23 @@ def main(mode, out, psql):
     items = json.loads(CACHE.read_text(encoding="utf-8"))
     pubs = {i["data"]["citationKey"]: i["data"] for i in items
             if i["data"]["itemType"] not in ("attachment", "note") and i["data"].get("citationKey")}
-    keys = subprocess.run(psql + ["-At", "-c", "SELECT zotero_key FROM cau.literature ORDER BY 1"],
-                          check=True, capture_output=True, text=True).stdout.split()
-    missing = [k for k in keys if k not in pubs]
+    lines = subprocess.run(psql + ["-At", "-F", "\t", "-c", "SELECT zotero_key, id_uuid FROM cau.literature ORDER BY 1"],
+                           check=True, capture_output=True, text=True).stdout.splitlines()
+    uuids = dict(line.split("\t") for line in lines if line)
+    bad = [k for k, u in uuids.items() if not UUID.fullmatch(u)]
+    if bad:
+        sys.exit(f"FAIL: literature rows without a lower-case id_uuid: {bad}")
+    missing = [k for k in uuids if k not in pubs]
     if missing:
         sys.exit(f"FAIL: citation keys not in the Zotero group: {missing}")
 
     t = ["@prefix fabio: <http://purl.org/spar/fabio/> .", "@prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .",
-         "@prefix dcterms: <http://purl.org/dc/terms/> .", "@prefix foaf: <http://xmlns.com/foaf/0.1/> .",
+         "@prefix dcterms: <http://purl.org/dc/terms/> .", "@prefix dc: <http://purl.org/dc/elements/1.1/> .",
          "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .", "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .", ""]
-    persons, journals, rows = {}, {}, []
-
-    def person(c):
-        if c.get("name") and c["name"].lower() in ("others", "et al.", "u. a."):
-            return None                                   # "et al." is no person
-        fam, giv = (c.get("lastName") or c.get("name") or "").strip(), (c.get("firstName") or "").strip()
-        iri = uid("person", f"{fam}|{giv}")
-        persons[iri] = (fam, giv)
-        return iri
-
-    for key in keys:
+    rows = []
+    for key, u in uuids.items():
         d = pubs[key]
-        iri, doi = pub_iri(d)
+        iri = f"{BASE}pub/{u}"
         rows.append((key, iri))
         cls = FABIO_CLASS.get(d["itemType"])
         if not cls:
@@ -84,14 +95,16 @@ def main(mode, out, psql):
         year = re.search(r"\b(\d{4})\b", d.get("date") or "")
         if year:
             p.append(f'    fabio:hasPublicationYear "{year.group(1)}"^^xsd:gYear')
+        doi = doi_of(d)
         if doi:
             p.append(f"    prism:doi {lit(doi)}")
-        for c in d.get("creators", []):
-            who = person(c)
-            if who and c.get("creatorType") == "author":
-                p.append(f"    dcterms:creator <{who}>")
-            elif who and c.get("creatorType") == "editor" and d["itemType"] != "bookSection":
-                p.append(f"    dcterms:contributor <{who}>")
+        creators = d.get("creators", [])
+        authors = names(creators, "author")
+        if authors:
+            p.append(f"    dc:creator {lit(authors)}")
+        editors = names(creators, "editor")
+        if editors and d["itemType"] != "bookSection":            # a chapter's editors are the book's
+            p.append(f"    dc:contributor {lit(editors)}")
         pages = (d.get("pages") or "").strip()
         m = re.fullmatch(r"(\w+)\s*[-–—]\s*(\w+)", pages)
         if m:
@@ -103,27 +116,17 @@ def main(mode, out, psql):
             if (d.get(field) or "").strip():
                 p.append(f"    {prop} {lit(d[field])}")
         if d["itemType"] == "journalArticle" and (d.get("publicationTitle") or "").strip():
-            j = uid("journal", d["publicationTitle"].strip())
-            journals[j] = d["publicationTitle"].strip()
-            p.append(f"    dcterms:isPartOf <{j}>")
+            p.append(f"    prism:publicationName {lit(d['publicationTitle'])}")
         if d["itemType"] == "bookSection" and (d.get("bookTitle") or "").strip():
-            book = f"{iri}/book" if not doi else f"{BASE}pub/{key}/book"
+            book = f"{iri}/book"
             p.append(f"    dcterms:isPartOf <{book}>")
             b = [f"<{book}> a fabio:Book, crm:E31_Document", f"    dcterms:title {lit(d['bookTitle'])}"]
             if year:
                 b.append(f'    fabio:hasPublicationYear "{year.group(1)}"^^xsd:gYear')
-            for c in d.get("creators", []):
-                who = person(c)
-                if who and c.get("creatorType") == "editor":
-                    b.append(f"    dcterms:contributor <{who}>")
+            if editors:
+                b.append(f"    dc:contributor {lit(editors)}")
             t.append(" ;\n".join(b) + " .\n")
         t.append(" ;\n".join(p) + " .\n")
-    for iri, (fam, giv) in sorted(persons.items()):
-        name = f"{giv} {fam}".strip()
-        t.append(f"<{iri}> a foaf:Person ;\n    foaf:name {lit(name)}" + (f" ;\n    foaf:familyName {lit(fam)}" if fam else "")
-                 + (f" ;\n    foaf:givenName {lit(giv)}" if giv else "") + " .\n")
-    for iri, title in sorted(journals.items()):
-        t.append(f"<{iri}> a fabio:Journal ;\n    dcterms:title {lit(title)} .\n")
 
     out.mkdir(parents=True, exist_ok=True)
     if mode == "map":
@@ -132,7 +135,7 @@ def main(mode, out, psql):
         print(f"literature: {len(rows)} citation keys -> publication IRIs")
     else:
         (out / "literature.ttl").write_text("\n".join(t), encoding="utf-8")
-        print(f"literature: {len(rows)} publications, {len(persons)} persons, {len(journals)} journals")
+        print(f"literature: {len(rows)} publications")
 
 
 if __name__ == "__main__":

@@ -10,9 +10,9 @@ Selection, starting from the publication (found by its citation key, dcterms:ide
   2. closure over outgoing links to LOD-AM resources (https://w3id.org/lod-am/id/...) and blank
      nodes: parts, samples, measurements, features, sites, places, phases, cultures,
      chronology systems, types and their broader concepts, labs, identifiers, time-spans,
-     the publication with its authors and journal, and the source publication of each
-     chronology system (dcterms:source, with its authors and journal: bibliographic data
-     only, never what is documented in it; owner 2026-11-19);
+     the publication (authors and journal are text on it, LOD-AM/planning#70), and the source
+     publication of each chronology system (dcterms:source: bibliographic data only, never what
+     is documented in it; owner 2026-11-19);
   3. a helper node <record>/<role> brings its record (e.g. a find without a feature points
      to its site's place, so the site comes along);
   4. the only incoming link followed is the sampling event of a selected sample
@@ -74,7 +74,7 @@ def export(g, key, dest, prefixes=None):
         for o in g.objects(node, None):
             if local(o) and o not in selected:
                 todo.append(o)
-        # the source publication of a chronology system (a doi.org IRI is not local)
+        # the source publication of a chronology system (also local since planning#70: pub/<uuid>)
         if isinstance(node, URIRef) and str(node).startswith(BASE + "chronology/"):
             for o in g.objects(node, DCTERMS.source):
                 if o not in selected:

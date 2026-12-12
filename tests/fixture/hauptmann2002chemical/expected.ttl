@@ -7,9 +7,9 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/> .
 @prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix fabio: <http://purl.org/spar/fabio/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .
@@ -41,7 +41,7 @@
         <https://w3id.org/lod-am/id/analysis/01de3d13-6299-473f-9cb1-aee0b7e8abe8/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/01de3d13-6299-473f-9cb1-aee0b7e8abe8/sample> ;
     dcterms:identifier "TR-8/207" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/01de3d13-6299-473f-9cb1-aee0b7e8abe8/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/794dd9e6-6c26-492e-b53a-4cbcf7a3ef11> ;
@@ -67,7 +67,7 @@
         <https://w3id.org/lod-am/id/analysis/03a924e6-44ad-47e8-aa09-10ab3821cdaf/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/03a924e6-44ad-47e8-aa09-10ab3821cdaf/sample> ;
     dcterms:identifier "ARSL 19" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/03a924e6-44ad-47e8-aa09-10ab3821cdaf/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/386ff65e-38b4-4e1c-ac38-963e244ab245> ;
@@ -93,7 +93,7 @@
         <https://w3id.org/lod-am/id/analysis/059aa4a8-4e34-478d-a2ca-457a39a55326/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/059aa4a8-4e34-478d-a2ca-457a39a55326/sample> ;
     dcterms:identifier "ARSL 28" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/059aa4a8-4e34-478d-a2ca-457a39a55326/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/8519e91a-5f32-48f1-b27c-7b10743c2557> ;
@@ -119,7 +119,7 @@
         <https://w3id.org/lod-am/id/analysis/0a4d21ee-092d-449e-8d93-b7c3431ca348/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/0a4d21ee-092d-449e-8d93-b7c3431ca348/sample> ;
     dcterms:identifier "TR-8/8" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/0a4d21ee-092d-449e-8d93-b7c3431ca348/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/1857ac0e-7e16-4004-a300-8f16bbdcb615> ;
@@ -135,7 +135,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/0ad0b513-bda9-46c0-b4a4-1e0de577d3b4/sample> ;
     dcterms:identifier "ARSL 53" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/0ad0b513-bda9-46c0-b4a4-1e0de577d3b4/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/07126867-320f-45f2-8a0a-9c37b895c8c4> ;
@@ -151,7 +151,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/0af8087b-d6d0-42f3-b5c4-e682fd1f38e4/sample> ;
     dcterms:identifier "TR-8/9" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/0af8087b-d6d0-42f3-b5c4-e682fd1f38e4/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/89e70a5b-b125-4125-be33-6e423915c675> ;
@@ -177,7 +177,7 @@
         <https://w3id.org/lod-am/id/analysis/0f01d87e-d13e-4dd5-82ef-71bab4835c7f/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/0f01d87e-d13e-4dd5-82ef-71bab4835c7f/sample> ;
     dcterms:identifier "TR-8/31" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/0f01d87e-d13e-4dd5-82ef-71bab4835c7f/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3d0fee13-7129-4469-9cab-413bdfa7bbeb> ;
@@ -203,7 +203,7 @@
         <https://w3id.org/lod-am/id/analysis/13f4e579-2605-4ac7-bd0d-1cc53acbbb49/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/13f4e579-2605-4ac7-bd0d-1cc53acbbb49/sample> ;
     dcterms:identifier "TR-8/206" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/13f4e579-2605-4ac7-bd0d-1cc53acbbb49/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d9e03dff-726a-4f0d-acca-c5be7344ee4c> ;
@@ -219,7 +219,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/18ffe50c-2e68-4a24-b8bd-7eb154500a8b/sample> ;
     dcterms:identifier "ARSL 40" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/18ffe50c-2e68-4a24-b8bd-7eb154500a8b/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/2146411b-904b-4a6d-850a-37ba56afc3dd> ;
@@ -245,7 +245,7 @@
         <https://w3id.org/lod-am/id/analysis/1f6dccd8-80be-474c-a8d6-7f684419cbf0/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/1f6dccd8-80be-474c-a8d6-7f684419cbf0/sample> ;
     dcterms:identifier "ARSL 65" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/1f6dccd8-80be-474c-a8d6-7f684419cbf0/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3c50f5be-4029-4911-af95-6bb65442d6df> ;
@@ -271,7 +271,7 @@
         <https://w3id.org/lod-am/id/analysis/20c1801a-5046-4e61-ba56-a637e9f3807d/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/20c1801a-5046-4e61-ba56-a637e9f3807d/sample> ;
     dcterms:identifier "ARSL 32" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/20c1801a-5046-4e61-ba56-a637e9f3807d/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4f084b2e-4334-4b9a-8f3f-7ec73aef1be1> ;
@@ -297,7 +297,7 @@
         <https://w3id.org/lod-am/id/analysis/21078063-5607-4648-a917-2286ed7333bb/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/21078063-5607-4648-a917-2286ed7333bb/sample> ;
     dcterms:identifier "ARSL 14" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/21078063-5607-4648-a917-2286ed7333bb/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/8617989c-e99b-4e81-8b57-e707b8dc85c5> ;
@@ -323,7 +323,7 @@
         <https://w3id.org/lod-am/id/analysis/22a0edd5-47ac-44cf-98e7-7bf358b830e3/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/22a0edd5-47ac-44cf-98e7-7bf358b830e3/sample> ;
     dcterms:identifier "ARSL 24" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/22a0edd5-47ac-44cf-98e7-7bf358b830e3/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/e251d69f-dead-42e7-bd65-8268b6d42849> ;
@@ -339,7 +339,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/267b046f-0dd4-425c-97c5-c8ad66d9da9a/sample> ;
     dcterms:identifier "TR-8/4" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/267b046f-0dd4-425c-97c5-c8ad66d9da9a/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/b824e657-6bcd-4b21-b220-a9da9858f007> ;
@@ -365,7 +365,7 @@
         <https://w3id.org/lod-am/id/analysis/2c658f12-ea03-4ec1-9545-7297d846f04f/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/2c658f12-ea03-4ec1-9545-7297d846f04f/sample> ;
     dcterms:identifier "ARSL 34" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/2c658f12-ea03-4ec1-9545-7297d846f04f/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3ea27ec7-1e3c-4c54-9a4b-acee8c61e249> ;
@@ -381,7 +381,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/324245c9-da2b-419f-aa22-f6ccdd865cf2/sample> ;
     dcterms:identifier "ARSL 31B" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/324245c9-da2b-419f-aa22-f6ccdd865cf2/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/30871380-ff3b-494f-9984-70c2c3baf857> ;
@@ -407,7 +407,7 @@
         <https://w3id.org/lod-am/id/analysis/32d5f0b3-e8e4-422b-92cc-4f06983a2b78/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/32d5f0b3-e8e4-422b-92cc-4f06983a2b78/sample> ;
     dcterms:identifier "ARSL 18" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/32d5f0b3-e8e4-422b-92cc-4f06983a2b78/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6ecabf90-1ecd-49f0-a366-379a356ae2c0> ;
@@ -423,7 +423,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/36047110-6bf3-4ce3-9a8b-3bea6d860ee3/sample> ;
     dcterms:identifier "ARSL 21" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/36047110-6bf3-4ce3-9a8b-3bea6d860ee3/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6ec60c33-6dc1-484f-b578-43f0aed89dde> ;
@@ -449,7 +449,7 @@
         <https://w3id.org/lod-am/id/analysis/3607d552-14c6-46a5-832e-b711a3171b21/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/3607d552-14c6-46a5-832e-b711a3171b21/sample> ;
     dcterms:identifier "TR-8/9" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/3607d552-14c6-46a5-832e-b711a3171b21/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/89e70a5b-b125-4125-be33-6e423915c675> ;
@@ -465,7 +465,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/373499d0-1deb-4efa-ad1d-7a836235017a/sample> ;
     dcterms:identifier "ARSL 19" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/373499d0-1deb-4efa-ad1d-7a836235017a/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/386ff65e-38b4-4e1c-ac38-963e244ab245> ;
@@ -481,7 +481,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/38c1eb32-da90-4583-a6c2-22a3b3eab1df/sample> ;
     dcterms:identifier "ARSL 16" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/38c1eb32-da90-4583-a6c2-22a3b3eab1df/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6b9acc5d-b501-4e6a-9bff-e63c8da5145a> ;
@@ -497,7 +497,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/445d98ae-762d-4643-9a12-e6e63805e6cb/sample> ;
     dcterms:identifier "ARSL 23" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/445d98ae-762d-4643-9a12-e6e63805e6cb/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/73dff4ab-d352-49de-ad79-5e6d231f6328> ;
@@ -523,7 +523,7 @@
         <https://w3id.org/lod-am/id/analysis/463dab0d-aeb8-4bed-a159-eb57ca6526d0/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/463dab0d-aeb8-4bed-a159-eb57ca6526d0/sample> ;
     dcterms:identifier "TR-8/202" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/463dab0d-aeb8-4bed-a159-eb57ca6526d0/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/538473f9-b52f-41cc-b363-91e32045696d> ;
@@ -539,7 +539,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/4b4b9455-2618-4610-9f6b-a6eb1d84f5c6/sample> ;
     dcterms:identifier "ARSL 28" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/4b4b9455-2618-4610-9f6b-a6eb1d84f5c6/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/8519e91a-5f32-48f1-b27c-7b10743c2557> ;
@@ -565,7 +565,7 @@
         <https://w3id.org/lod-am/id/analysis/53054c18-2928-42c3-b289-0bf8ea7e3f34/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/53054c18-2928-42c3-b289-0bf8ea7e3f34/sample> ;
     dcterms:identifier "ARSL 47" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/53054c18-2928-42c3-b289-0bf8ea7e3f34/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d1bd0c5c-67c7-42f7-b388-331a1c85f26b> ;
@@ -591,7 +591,7 @@
         <https://w3id.org/lod-am/id/analysis/582ac3de-325f-40d2-a202-2e67685e2b33/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/582ac3de-325f-40d2-a202-2e67685e2b33/sample> ;
     dcterms:identifier "ARSL 3" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/582ac3de-325f-40d2-a202-2e67685e2b33/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/c7e94195-8fb6-4530-8790-18fc20649057> ;
@@ -617,7 +617,7 @@
         <https://w3id.org/lod-am/id/analysis/593362f2-0a71-46f2-aed8-febe346669bd/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/593362f2-0a71-46f2-aed8-febe346669bd/sample> ;
     dcterms:identifier "TR-8/28" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/593362f2-0a71-46f2-aed8-febe346669bd/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/83a82b77-02b5-4aac-b2f3-8903d97cd0cf> ;
@@ -633,7 +633,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/63ea8da2-0012-4465-be8f-082e732e2c25/sample> ;
     dcterms:identifier "ARSL 65" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/63ea8da2-0012-4465-be8f-082e732e2c25/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3c50f5be-4029-4911-af95-6bb65442d6df> ;
@@ -649,7 +649,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/646b2514-a0b3-4f5d-b1c2-006179290796/sample> ;
     dcterms:identifier "ARSL 20" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/646b2514-a0b3-4f5d-b1c2-006179290796/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4e7e0f9d-8f79-4b99-986a-25777d0afbb1> ;
@@ -675,7 +675,7 @@
         <https://w3id.org/lod-am/id/analysis/64c24c93-aca3-4754-9d43-52375bc62db1/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/64c24c93-aca3-4754-9d43-52375bc62db1/sample> ;
     dcterms:identifier "ARSL 13" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/64c24c93-aca3-4754-9d43-52375bc62db1/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/7f57d6c3-09f3-415d-a71a-4aae8197bd43> ;
@@ -701,7 +701,7 @@
         <https://w3id.org/lod-am/id/analysis/64db9ce9-4b5a-45ec-bc3e-ea1edcb64645/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/64db9ce9-4b5a-45ec-bc3e-ea1edcb64645/sample> ;
     dcterms:identifier "TR-8/211" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/64db9ce9-4b5a-45ec-bc3e-ea1edcb64645/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/7167119b-0418-4e16-adc7-d05d480606a2> ;
@@ -727,7 +727,7 @@
         <https://w3id.org/lod-am/id/analysis/667c6f40-57b7-46ec-85c2-c003b7ad3a4b/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/667c6f40-57b7-46ec-85c2-c003b7ad3a4b/sample> ;
     dcterms:identifier "ARSL 35" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/667c6f40-57b7-46ec-85c2-c003b7ad3a4b/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4be2d50c-70bf-4593-b5ee-e2a635137ba2> ;
@@ -743,7 +743,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/6bd907f1-5182-4a61-a8d5-9cbaf9a104a2/sample> ;
     dcterms:identifier "ARSL 14" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/6bd907f1-5182-4a61-a8d5-9cbaf9a104a2/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/8617989c-e99b-4e81-8b57-e707b8dc85c5> ;
@@ -759,7 +759,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/6bf46093-d970-404e-800e-af3b28b1af12/sample> ;
     dcterms:identifier "ARSL 31A" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/6bf46093-d970-404e-800e-af3b28b1af12/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d22a482b-a2a2-4d44-b025-3c005e1e8d5f> ;
@@ -785,7 +785,7 @@
         <https://w3id.org/lod-am/id/analysis/6e5b383b-432d-4ce6-9df5-e7406b25db13/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/6e5b383b-432d-4ce6-9df5-e7406b25db13/sample> ;
     dcterms:identifier "ARSL 15" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/6e5b383b-432d-4ce6-9df5-e7406b25db13/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d463ac30-f668-4260-8e26-ccb03ea7a982> ;
@@ -801,7 +801,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/6ed3e529-7e81-40ed-be87-52d49ac48542/sample> ;
     dcterms:identifier "ARSL 17" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/6ed3e529-7e81-40ed-be87-52d49ac48542/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/050ce3a1-85fb-4de5-a0a0-c728b167cc59> ;
@@ -817,7 +817,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/70a5e5a8-15db-4f0d-8fa5-bbf33af51c94/sample> ;
     dcterms:identifier "TR-8/18" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/70a5e5a8-15db-4f0d-8fa5-bbf33af51c94/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/92131cbc-ddfc-4407-94ac-8cac4f613a89> ;
@@ -833,7 +833,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/73346c59-7fbd-43a6-a8d4-a6dcf8b1f2b5/sample> ;
     dcterms:identifier "TR-8/28" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/73346c59-7fbd-43a6-a8d4-a6dcf8b1f2b5/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/83a82b77-02b5-4aac-b2f3-8903d97cd0cf> ;
@@ -859,7 +859,7 @@
         <https://w3id.org/lod-am/id/analysis/758a1d49-0eca-4696-a041-8e088d92480d/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/758a1d49-0eca-4696-a041-8e088d92480d/sample> ;
     dcterms:identifier "TR-8/210" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/758a1d49-0eca-4696-a041-8e088d92480d/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/086c2bb1-7a77-41f9-892b-e0e19d4675ca> ;
@@ -875,7 +875,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/7a3f9cad-a60e-498b-8031-9de2f0845bdc/sample> ;
     dcterms:identifier "ARSL 15" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/7a3f9cad-a60e-498b-8031-9de2f0845bdc/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d463ac30-f668-4260-8e26-ccb03ea7a982> ;
@@ -891,7 +891,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/7c66fb2f-5ff1-49e3-9fbd-61e1a214b7cd/sample> ;
     dcterms:identifier "ARSL 63" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/7c66fb2f-5ff1-49e3-9fbd-61e1a214b7cd/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/945fffcc-2fb1-4771-a7ce-9a75907c2436> ;
@@ -917,7 +917,7 @@
         <https://w3id.org/lod-am/id/analysis/7f47077c-d11b-4434-a6d5-aa7bd6527478/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/7f47077c-d11b-4434-a6d5-aa7bd6527478/sample> ;
     dcterms:identifier "TR-8/204" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/7f47077c-d11b-4434-a6d5-aa7bd6527478/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/5f8210e6-4f71-4877-904d-606af3917318> ;
@@ -943,7 +943,7 @@
         <https://w3id.org/lod-am/id/analysis/8a82c6de-5b63-4493-835b-090f81609161/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/8a82c6de-5b63-4493-835b-090f81609161/sample> ;
     dcterms:identifier "TR-8/18" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/8a82c6de-5b63-4493-835b-090f81609161/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/92131cbc-ddfc-4407-94ac-8cac4f613a89> ;
@@ -969,7 +969,7 @@
         <https://w3id.org/lod-am/id/analysis/8c130027-1522-4d19-991b-d3905690b8b1/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/8c130027-1522-4d19-991b-d3905690b8b1/sample> ;
     dcterms:identifier "ARSL 58" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/8c130027-1522-4d19-991b-d3905690b8b1/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/a87dd84a-d19c-46b3-b221-386aad1bec78> ;
@@ -995,7 +995,7 @@
         <https://w3id.org/lod-am/id/analysis/8c6b5935-1ff7-45a1-8e85-6c5629f6b2ce/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/8c6b5935-1ff7-45a1-8e85-6c5629f6b2ce/sample> ;
     dcterms:identifier "ARSL 6" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/8c6b5935-1ff7-45a1-8e85-6c5629f6b2ce/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/c6951c76-eca7-4144-ad1b-9a9a118c9b8b> ;
@@ -1021,7 +1021,7 @@
         <https://w3id.org/lod-am/id/analysis/9064f3e1-3e18-48ba-a9f0-13be09d7ecb4/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/9064f3e1-3e18-48ba-a9f0-13be09d7ecb4/sample> ;
     dcterms:identifier "TR-8/4" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/9064f3e1-3e18-48ba-a9f0-13be09d7ecb4/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/b824e657-6bcd-4b21-b220-a9da9858f007> ;
@@ -1047,7 +1047,7 @@
         <https://w3id.org/lod-am/id/analysis/90b01161-b48e-49f1-9dfc-45f04baa4fc1/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/90b01161-b48e-49f1-9dfc-45f04baa4fc1/sample> ;
     dcterms:identifier "TR-8/116" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/90b01161-b48e-49f1-9dfc-45f04baa4fc1/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/326e500d-26d8-4c4d-b210-464dfb44d55a> ;
@@ -1073,7 +1073,7 @@
         <https://w3id.org/lod-am/id/analysis/918dd4ef-2e36-4054-a770-f064d1b079c8/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/918dd4ef-2e36-4054-a770-f064d1b079c8/sample> ;
     dcterms:identifier "TR-8/200" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/918dd4ef-2e36-4054-a770-f064d1b079c8/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/452deab4-8ea1-47d1-8b9f-c505f4fe702c> ;
@@ -1099,7 +1099,7 @@
         <https://w3id.org/lod-am/id/analysis/91c18514-41f2-4466-b256-85a96077ea2e/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/91c18514-41f2-4466-b256-85a96077ea2e/sample> ;
     dcterms:identifier "ARSL 31B" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/91c18514-41f2-4466-b256-85a96077ea2e/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/30871380-ff3b-494f-9984-70c2c3baf857> ;
@@ -1115,7 +1115,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/91dd1767-55c9-4ab7-89a4-9c8ec961afe2/sample> ;
     dcterms:identifier "ARSL 29" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/91dd1767-55c9-4ab7-89a4-9c8ec961afe2/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/b759279f-093a-46c7-8d81-1191e4ce736f> ;
@@ -1131,7 +1131,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/95f1920b-e408-4a83-9e17-020025b66c0a/sample> ;
     dcterms:identifier "ARSL 13" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/95f1920b-e408-4a83-9e17-020025b66c0a/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/7f57d6c3-09f3-415d-a71a-4aae8197bd43> ;
@@ -1157,7 +1157,7 @@
         <https://w3id.org/lod-am/id/analysis/9fa29900-74b4-432a-a46c-ff27988d0449/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/9fa29900-74b4-432a-a46c-ff27988d0449/sample> ;
     dcterms:identifier "ARSL 26" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/9fa29900-74b4-432a-a46c-ff27988d0449/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/8a233981-1517-4471-8d20-9873949802bd> ;
@@ -1183,7 +1183,7 @@
         <https://w3id.org/lod-am/id/analysis/9fe3ecbf-d19d-4ccf-8ddc-695d7e175d38/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/9fe3ecbf-d19d-4ccf-8ddc-695d7e175d38/sample> ;
     dcterms:identifier "TR-8/21" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/9fe3ecbf-d19d-4ccf-8ddc-695d7e175d38/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/0a447a3a-1e9e-4115-b521-f8aee1e528a7> ;
@@ -1199,7 +1199,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/a26247f3-3198-4434-88e4-7110cf75e9f9/sample> ;
     dcterms:identifier "ARSL 34" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/a26247f3-3198-4434-88e4-7110cf75e9f9/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3ea27ec7-1e3c-4c54-9a4b-acee8c61e249> ;
@@ -1225,7 +1225,7 @@
         <https://w3id.org/lod-am/id/analysis/a920794b-40b3-4c5e-b835-ebc454864f0d/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/a920794b-40b3-4c5e-b835-ebc454864f0d/sample> ;
     dcterms:identifier "ARSL 25" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/a920794b-40b3-4c5e-b835-ebc454864f0d/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/846cb931-4676-4aa7-8bf1-13eaceac0b7b> ;
@@ -1251,7 +1251,7 @@
         <https://w3id.org/lod-am/id/analysis/a9d7be1a-a05a-4cd1-bd03-f3f453801a47/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/a9d7be1a-a05a-4cd1-bd03-f3f453801a47/sample> ;
     dcterms:identifier "TR-8/205" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/a9d7be1a-a05a-4cd1-bd03-f3f453801a47/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4ac34d32-6bfa-4bd1-8a4a-ec421ab335e1> ;
@@ -1277,7 +1277,7 @@
         <https://w3id.org/lod-am/id/analysis/aba832e5-b6f6-4f04-9da5-8ff7beccf611/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/aba832e5-b6f6-4f04-9da5-8ff7beccf611/sample> ;
     dcterms:identifier "ARSL 27" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/aba832e5-b6f6-4f04-9da5-8ff7beccf611/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/c7f0df3e-fa13-4040-9cf5-c93ba8edb117> ;
@@ -1303,7 +1303,7 @@
         <https://w3id.org/lod-am/id/analysis/ac884993-dea4-456d-bc32-acf092423084/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/ac884993-dea4-456d-bc32-acf092423084/sample> ;
     dcterms:identifier "TR-8/10" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/ac884993-dea4-456d-bc32-acf092423084/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/036079bd-3f71-459e-b9ff-8a0d76189921> ;
@@ -1319,7 +1319,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/adaa570f-e786-4b88-b905-5f5fe4fef47b/sample> ;
     dcterms:identifier "TR-8/31" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/adaa570f-e786-4b88-b905-5f5fe4fef47b/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3d0fee13-7129-4469-9cab-413bdfa7bbeb> ;
@@ -1345,7 +1345,7 @@
         <https://w3id.org/lod-am/id/analysis/aee5c0e1-e564-4921-b3cd-ba4fc4b8ad29/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/aee5c0e1-e564-4921-b3cd-ba4fc4b8ad29/sample> ;
     dcterms:identifier "ARSL 29" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/aee5c0e1-e564-4921-b3cd-ba4fc4b8ad29/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/b759279f-093a-46c7-8d81-1191e4ce736f> ;
@@ -1361,7 +1361,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/af6ab4fd-22d7-4745-ad1f-09232d43306f/sample> ;
     dcterms:identifier "ARSL 64" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/af6ab4fd-22d7-4745-ad1f-09232d43306f/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d35bbe82-a847-44ed-aece-9957ce1ebab7> ;
@@ -1387,7 +1387,7 @@
         <https://w3id.org/lod-am/id/analysis/b04f558b-1e56-48b2-9d5b-a69ccb983a4e/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/b04f558b-1e56-48b2-9d5b-a69ccb983a4e/sample> ;
     dcterms:identifier "ARSL 33" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/b04f558b-1e56-48b2-9d5b-a69ccb983a4e/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/e8f3e3eb-a100-4450-a410-80b74e8a52e6> ;
@@ -1413,7 +1413,7 @@
         <https://w3id.org/lod-am/id/analysis/b53e78e1-c79b-4502-96ed-115c4f54ac64/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/b53e78e1-c79b-4502-96ed-115c4f54ac64/sample> ;
     dcterms:identifier "ARSL 16" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/b53e78e1-c79b-4502-96ed-115c4f54ac64/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6b9acc5d-b501-4e6a-9bff-e63c8da5145a> ;
@@ -1439,7 +1439,7 @@
         <https://w3id.org/lod-am/id/analysis/b69c92e2-9373-485d-9bfd-e0717c21f15a/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/b69c92e2-9373-485d-9bfd-e0717c21f15a/sample> ;
     dcterms:identifier "ARSL 5" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/b69c92e2-9373-485d-9bfd-e0717c21f15a/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/2886e1d4-430e-494c-b479-40799115f84b> ;
@@ -1465,7 +1465,7 @@
         <https://w3id.org/lod-am/id/analysis/b8efcd0c-c3d6-4ffc-afd4-ec1576e87d17/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/b8efcd0c-c3d6-4ffc-afd4-ec1576e87d17/sample> ;
     dcterms:identifier "ARSL 31A" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/b8efcd0c-c3d6-4ffc-afd4-ec1576e87d17/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/d22a482b-a2a2-4d44-b025-3c005e1e8d5f> ;
@@ -1491,7 +1491,7 @@
         <https://w3id.org/lod-am/id/analysis/bb8ac61b-1508-44c0-90c3-da80275f97e0/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/bb8ac61b-1508-44c0-90c3-da80275f97e0/sample> ;
     dcterms:identifier "TR-8/203" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/bb8ac61b-1508-44c0-90c3-da80275f97e0/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4f5d221f-a707-450b-8dab-d08160b8628a> ;
@@ -1507,7 +1507,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/c4d2ef3c-e1f2-4435-8144-ae198e8ea956/sample> ;
     dcterms:identifier "ARSL 12" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/c4d2ef3c-e1f2-4435-8144-ae198e8ea956/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/a4874ab7-97be-4315-b2da-aeeaadb38b15> ;
@@ -1533,7 +1533,7 @@
         <https://w3id.org/lod-am/id/analysis/cc2985cd-cb3c-46c1-9858-126ce3cb2d59/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/cc2985cd-cb3c-46c1-9858-126ce3cb2d59/sample> ;
     dcterms:identifier "ARSL 21" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/cc2985cd-cb3c-46c1-9858-126ce3cb2d59/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6ec60c33-6dc1-484f-b578-43f0aed89dde> ;
@@ -1559,7 +1559,7 @@
         <https://w3id.org/lod-am/id/analysis/d21a044e-73bd-4fb8-bd6b-7daf8a3bc437/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/d21a044e-73bd-4fb8-bd6b-7daf8a3bc437/sample> ;
     dcterms:identifier "ARSL 22" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/d21a044e-73bd-4fb8-bd6b-7daf8a3bc437/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/f1aea236-08ac-450d-8371-6cfd45b8b85e> ;
@@ -1585,7 +1585,7 @@
         <https://w3id.org/lod-am/id/analysis/d7925926-8c7b-40e8-8561-3f86b26f76ba/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/d7925926-8c7b-40e8-8561-3f86b26f76ba/sample> ;
     dcterms:identifier "ARSL 20" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/d7925926-8c7b-40e8-8561-3f86b26f76ba/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/4e7e0f9d-8f79-4b99-986a-25777d0afbb1> ;
@@ -1611,7 +1611,7 @@
         <https://w3id.org/lod-am/id/analysis/dea90f1b-1443-4a76-96f5-c94cf0750d7c/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/dea90f1b-1443-4a76-96f5-c94cf0750d7c/sample> ;
     dcterms:identifier "TR-8/208" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/dea90f1b-1443-4a76-96f5-c94cf0750d7c/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/20b00c14-a069-491c-a365-24f24f7830da> ;
@@ -1627,7 +1627,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/e343cdfa-0ade-4b80-9a30-94dc9a1ae4d7/sample> ;
     dcterms:identifier "ARSL 18" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/e343cdfa-0ade-4b80-9a30-94dc9a1ae4d7/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/6ecabf90-1ecd-49f0-a366-379a356ae2c0> ;
@@ -1643,7 +1643,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/e63aae6f-26fc-43eb-8ed9-eff30f217c8c/sample> ;
     dcterms:identifier "ARSL 55" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/e63aae6f-26fc-43eb-8ed9-eff30f217c8c/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/5d15f780-60f5-4570-8e76-d2da8c844ac2> ;
@@ -1669,7 +1669,7 @@
         <https://w3id.org/lod-am/id/analysis/eb33ba0b-bf44-417b-a1e0-3406650e2a6e/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/eb33ba0b-bf44-417b-a1e0-3406650e2a6e/sample> ;
     dcterms:identifier "ARSL 2" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/eb33ba0b-bf44-417b-a1e0-3406650e2a6e/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/3d0ebeb1-ab09-42ee-a975-f65638719cea> ;
@@ -1685,7 +1685,7 @@
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/f05c2fb3-da4a-4cec-8901-72f31287dbc8/sample> ;
     dcterms:identifier "ARSL 46" ;
     crm:P14_carried_out_by <https://w3id.org/lod-am/id/lab/74524672-34d8-47bd-a09b-08dc6557b079> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/f05c2fb3-da4a-4cec-8901-72f31287dbc8/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/b480309f-8ed7-430c-9854-3cc5464c42a9> ;
@@ -1711,7 +1711,7 @@
         <https://w3id.org/lod-am/id/analysis/f9f93bb7-e008-4e4b-ba90-6ee4d104d70e/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/f9f93bb7-e008-4e4b-ba90-6ee4d104d70e/sample> ;
     dcterms:identifier "TR-8/201" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/f9f93bb7-e008-4e4b-ba90-6ee4d104d70e/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/e91cbfd1-17b1-4162-8af2-049ff228ec1b> ;
@@ -1737,7 +1737,7 @@
         <https://w3id.org/lod-am/id/analysis/fad1e5eb-9989-41a4-9c3d-6f99be03bbf7/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/fad1e5eb-9989-41a4-9c3d-6f99be03bbf7/sample> ;
     dcterms:identifier "ARSL 12" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/fad1e5eb-9989-41a4-9c3d-6f99be03bbf7/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/a4874ab7-97be-4315-b2da-aeeaadb38b15> ;
@@ -1763,7 +1763,7 @@
         <https://w3id.org/lod-am/id/analysis/fd422b8a-f9f4-4487-a703-722dfc948f0d/zn> ;
     afx:AFX_0000399 <https://w3id.org/lod-am/id/analysis/fd422b8a-f9f4-4487-a703-722dfc948f0d/sample> ;
     dcterms:identifier "ARSL 30" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> .
 
 <https://w3id.org/lod-am/id/analysis/fd422b8a-f9f4-4487-a703-722dfc948f0d/sampling> a crmsci:S2_Sample_Taking ;
     crmsci:O3_sampled_from <https://w3id.org/lod-am/id/find/546eb25e-31f3-4958-b3c0-772509509d86> ;
@@ -5760,7 +5760,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/03c7bcb1-e358-4672-a3df-1c11cc31d0a8> ;
     crm:P3_has_note "vier Spiralen" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/036079bd-3f71-459e-b9ff-8a0d76189921/old_identifier> a crm:E42_Identifier ;
@@ -5772,7 +5772,7 @@
         "Vessel, unspecified (no. ARSL 17, Arslantepe)"@en ;
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/050ce3a1-85fb-4de5-a0a0-c728b167cc59/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/9acd3f63-ce57-44e2-ad29-0825bee76196> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/050ce3a1-85fb-4de5-a0a0-c728b167cc59/old_identifier> a crm:E42_Identifier ;
@@ -5784,7 +5784,7 @@
         "Bracelet, unspecified (no. ARSL 53, Arslantepe)"@en ;
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/07126867-320f-45f2-8a0a-9c37b895c8c4/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/8b8d073b-974e-48bb-b198-1590a2ccffc1> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/07126867-320f-45f2-8a0a-9c37b895c8c4/old_identifier> a crm:E42_Identifier ;
@@ -5798,7 +5798,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/f179e4ce-3415-48da-a3f4-bd56efc9b077> .
 
 <https://w3id.org/lod-am/id/find/086c2bb1-7a77-41f9-892b-e0e19d4675ca/old_identifier> a crm:E42_Identifier ;
@@ -5811,7 +5811,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/0a447a3a-1e9e-4115-b521-f8aee1e528a7/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/0a447a3a-1e9e-4115-b521-f8aee1e528a7/old_identifier> a crm:E42_Identifier ;
@@ -5824,7 +5824,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/1857ac0e-7e16-4004-a300-8f16bbdcb615/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/20fba788-5ca7-4cd7-80dc-7f43234a2fa7> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/1857ac0e-7e16-4004-a300-8f16bbdcb615/old_identifier> a crm:E42_Identifier ;
@@ -5838,7 +5838,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/c912cee1-3c27-4d7d-8ea3-6f9d8d9b38cc> .
 
 <https://w3id.org/lod-am/id/find/20b00c14-a069-491c-a365-24f24f7830da/old_identifier> a crm:E42_Identifier ;
@@ -5850,7 +5850,7 @@
         "Bracelet, unspecified (no. ARSL 40, Arslantepe)"@en ;
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/2146411b-904b-4a6d-850a-37ba56afc3dd/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/8b8d073b-974e-48bb-b198-1590a2ccffc1> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/2146411b-904b-4a6d-850a-37ba56afc3dd/old_identifier> a crm:E42_Identifier ;
@@ -5864,7 +5864,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/562f7ec7-48d8-4348-98ac-059f95ee65df> ;
     crm:P3_has_note "Nadel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/2886e1d4-430e-494c-b479-40799115f84b/old_identifier> a crm:E42_Identifier ;
@@ -5882,7 +5882,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/326e500d-26d8-4c4d-b210-464dfb44d55a/old_identifier> a crm:E42_Identifier ;
@@ -5904,7 +5904,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/562f7ec7-48d8-4348-98ac-059f95ee65df> ;
     crm:P3_has_note "Nadel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/3d0ebeb1-ab09-42ee-a975-f65638719cea/old_identifier> a crm:E42_Identifier ;
@@ -5926,7 +5926,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/452deab4-8ea1-47d1-8b9f-c505f4fe702c/old_identifier> a crm:E42_Identifier ;
@@ -5940,7 +5940,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/4ac34d32-6bfa-4bd1-8a4a-ec421ab335e1/old_identifier> a crm:E42_Identifier ;
@@ -5954,7 +5954,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/20fba788-5ca7-4cd7-80dc-7f43234a2fa7> ;
     crm:P3_has_note "Schwert" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/4be2d50c-70bf-4593-b5ee-e2a635137ba2/old_identifier> a crm:E42_Identifier ;
@@ -5972,7 +5972,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/4f084b2e-4334-4b9a-8f3f-7ec73aef1be1/old_identifier> a crm:E42_Identifier ;
@@ -5986,7 +5986,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/f179e4ce-3415-48da-a3f4-bd56efc9b077> .
 
 <https://w3id.org/lod-am/id/find/4f5d221f-a707-450b-8dab-d08160b8628a/old_identifier> a crm:E42_Identifier ;
@@ -6000,7 +6000,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/538473f9-b52f-41cc-b363-91e32045696d/old_identifier> a crm:E42_Identifier ;
@@ -6014,7 +6014,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/546eb25e-31f3-4958-b3c0-772509509d86/old_identifier> a crm:E42_Identifier ;
@@ -6026,7 +6026,7 @@
         "Ring, unspecified (no. ARSL 55, Arslantepe)"@en ;
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/5d15f780-60f5-4570-8e76-d2da8c844ac2/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/de245a9a-46f7-4cca-b6f6-d80927db6961> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/5d15f780-60f5-4570-8e76-d2da8c844ac2/old_identifier> a crm:E42_Identifier ;
@@ -6040,7 +6040,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/5f8210e6-4f71-4877-904d-606af3917318/old_identifier> a crm:E42_Identifier ;
@@ -6066,7 +6066,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/f179e4ce-3415-48da-a3f4-bd56efc9b077> .
 
 <https://w3id.org/lod-am/id/find/7167119b-0418-4e16-adc7-d05d480606a2/old_identifier> a crm:E42_Identifier ;
@@ -6079,7 +6079,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/73dff4ab-d352-49de-ad79-5e6d231f6328/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a574e70a-4899-4cd0-9abc-2685cd8782ed> ;
     crm:P3_has_note "vier Spiralen" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/73dff4ab-d352-49de-ad79-5e6d231f6328/old_identifier> a crm:E42_Identifier ;
@@ -6093,7 +6093,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/cc7b7373-132e-4537-9ea3-44d030355466> .
 
 <https://w3id.org/lod-am/id/find/794dd9e6-6c26-492e-b53a-4cbcf7a3ef11/old_identifier> a crm:E42_Identifier ;
@@ -6115,7 +6115,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/abab9506-c910-482e-b645-c7877b86ab14> ;
     crm:P3_has_note "Meissel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/846cb931-4676-4aa7-8bf1-13eaceac0b7b/old_identifier> a crm:E42_Identifier ;
@@ -6141,7 +6141,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/8a233981-1517-4471-8d20-9873949802bd/old_identifier> a crm:E42_Identifier ;
@@ -6158,7 +6158,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/945fffcc-2fb1-4771-a7ce-9a75907c2436/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/de245a9a-46f7-4cca-b6f6-d80927db6961> ;
     crm:P3_has_note "Spiralring" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/945fffcc-2fb1-4771-a7ce-9a75907c2436/old_identifier> a crm:E42_Identifier ;
@@ -6176,7 +6176,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/54771f81-da93-4aca-abe0-15d2b917b767> ;
     crm:P3_has_note "Becher" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/a87dd84a-d19c-46b3-b221-386aad1bec78/old_identifier> a crm:E42_Identifier ;
@@ -6189,7 +6189,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/b480309f-8ed7-430c-9854-3cc5464c42a9/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/de245a9a-46f7-4cca-b6f6-d80927db6961> ;
     crm:P3_has_note "Spiralring" ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/b480309f-8ed7-430c-9854-3cc5464c42a9/old_identifier> a crm:E42_Identifier ;
@@ -6211,7 +6211,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/562f7ec7-48d8-4348-98ac-059f95ee65df> ;
     crm:P3_has_note "Nadel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/c6951c76-eca7-4144-ad1b-9a9a118c9b8b/old_identifier> a crm:E42_Identifier ;
@@ -6225,7 +6225,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/562f7ec7-48d8-4348-98ac-059f95ee65df> ;
     crm:P3_has_note "Nadel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/c7e94195-8fb6-4530-8790-18fc20649057/old_identifier> a crm:E42_Identifier ;
@@ -6239,7 +6239,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/c7f0df3e-fa13-4040-9cf5-c93ba8edb117/old_identifier> a crm:E42_Identifier ;
@@ -6253,7 +6253,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/c772c3aa-6d20-4f22-8cc7-715bbadce301> ;
     crm:P3_has_note "Schale" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/d1bd0c5c-67c7-42f7-b388-331a1c85f26b/old_identifier> a crm:E42_Identifier ;
@@ -6269,7 +6269,7 @@
         "Bracelet, unspecified (no. ARSL 64, Arslantepe)"@en ;
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/d35bbe82-a847-44ed-aece-9957ce1ebab7/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/8b8d073b-974e-48bb-b198-1590a2ccffc1> ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/d35bbe82-a847-44ed-aece-9957ce1ebab7/old_identifier> a crm:E42_Identifier ;
@@ -6287,7 +6287,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/6880a16a-b65f-4bcf-9278-c622c27b7ab4> .
 
 <https://w3id.org/lod-am/id/find/d9e03dff-726a-4f0d-acca-c5be7344ee4c/old_identifier> a crm:E42_Identifier ;
@@ -6301,7 +6301,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/abab9506-c910-482e-b645-c7877b86ab14> ;
     crm:P3_has_note "Meissel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/e251d69f-dead-42e7-bd65-8268b6d42849/old_identifier> a crm:E42_Identifier ;
@@ -6315,7 +6315,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/e8f3e3eb-a100-4450-a410-80b74e8a52e6/old_identifier> a crm:E42_Identifier ;
@@ -6329,7 +6329,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/5efa1ccc-f09a-4dad-a2e9-23d264f15050> ;
     crm:P3_has_note "Fragment" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/4cfba3b0-27bd-4ee4-9ab5-f47bb4ff7293> .
 
 <https://w3id.org/lod-am/id/find/e91cbfd1-17b1-4162-8af2-049ff228ec1b/old_identifier> a crm:E42_Identifier ;
@@ -6343,18 +6343,12 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/35d292b4-169a-4847-8ac5-428c9ca72ac5> ;
     crm:P3_has_note "Pfriem" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/f1aea236-08ac-450d-8371-6cfd45b8b85e/old_identifier> a crm:E42_Identifier ;
     crm:P190_has_symbolic_content "ARSL 22" ;
     crm:P2_has_type <https://w3id.org/lod-am/id/old_identifier> .
-
-<https://w3id.org/lod-am/id/journal/15f29ad9-015e-9ff8-d36f-95a83e016c8d> a fabio:Journal ;
-    dcterms:title "Paléorient" .
-
-<https://w3id.org/lod-am/id/journal/ce0e8893-7bb9-0f79-012d-7362a4112b39> a fabio:Journal ;
-    dcterms:title "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms" .
 
 <https://w3id.org/lod-am/id/period/0445fe50-49b2-433d-949b-5062a371994f> a crm:E4_Period ;
     rdfs:label "Tepe Gawra 8"@de,
@@ -6409,107 +6403,23 @@
     crm:P79_beginning_is_qualified_by "-2750" ;
     crm:P80_end_is_qualified_by "-2500" .
 
-<https://w3id.org/lod-am/id/person/06526ecd-3514-e73d-8319-d69407da0f91> a foaf:Person ;
-    foaf:familyName "Palmieri" ;
-    foaf:givenName "Alberto M" ;
-    foaf:name "Alberto M Palmieri" .
-
-<https://w3id.org/lod-am/id/person/0d004b44-2459-f7cb-3516-2585a6b0ac2e> a foaf:Person ;
-    foaf:familyName "Begemann" ;
-    foaf:givenName "Friedrich" ;
-    foaf:name "Friedrich Begemann" .
-
-<https://w3id.org/lod-am/id/person/2583816f-634a-51d5-7b0e-ae4256575fa2> a foaf:Person ;
-    foaf:familyName "Hauptmann" ;
-    foaf:givenName "Andreas" ;
-    foaf:name "Andreas Hauptmann" .
-
-<https://w3id.org/lod-am/id/person/299438b2-763d-bec6-db12-1b2a25a39871> a foaf:Person ;
-    foaf:familyName "Passariello" ;
-    foaf:givenName "I" ;
-    foaf:name "I Passariello" .
-
-<https://w3id.org/lod-am/id/person/2de71a12-b5f8-117f-0fe7-61f06b23a829> a foaf:Person ;
-    foaf:familyName "Terrasi" ;
-    foaf:givenName "F" ;
-    foaf:name "F Terrasi" .
-
-<https://w3id.org/lod-am/id/person/3892bdd3-278e-afc9-8ff7-fb614b518a28> a foaf:Person ;
-    foaf:familyName "Peasnall" ;
-    foaf:givenName "Brian" ;
-    foaf:name "Brian Peasnall" .
-
-<https://w3id.org/lod-am/id/person/47ab4d6f-cfca-5149-b920-c3d5294632cd> a foaf:Person ;
-    foaf:familyName "Di Nocera" ;
-    foaf:givenName "Gian Maria" ;
-    foaf:name "Gian Maria Di Nocera" .
-
-<https://w3id.org/lod-am/id/person/59b567ff-02b9-1d1f-c64c-a55145191726> a foaf:Person ;
-    foaf:familyName "Rothman" ;
-    foaf:givenName "Mitchell S" ;
-    foaf:name "Mitchell S Rothman" .
-
-<https://w3id.org/lod-am/id/person/75f91b3e-1ffd-3bbb-a664-8eca4ff0e502> a foaf:Person ;
-    foaf:familyName "Sadori" ;
-    foaf:givenName "L" ;
-    foaf:name "L Sadori" .
-
-<https://w3id.org/lod-am/id/person/8099af01-2278-5a19-78ac-f62d7efec879> a foaf:Person ;
-    foaf:familyName "Frangipane" ;
-    foaf:givenName "M" ;
-    foaf:name "M Frangipane" .
-
-<https://w3id.org/lod-am/id/person/8738a59c-1153-45a6-bb11-21fe6f82b5ac> a foaf:Person ;
-    foaf:familyName "Schmitt-Strecker" ;
-    foaf:givenName "Sigrid" ;
-    foaf:name "Sigrid Schmitt-Strecker" .
-
-<https://w3id.org/lod-am/id/person/97ac280c-e3a8-c242-8c5c-24fffc4ca7bf> a foaf:Person ;
-    foaf:familyName "Vignola" ;
-    foaf:givenName "C" ;
-    foaf:name "C Vignola" .
-
-<https://w3id.org/lod-am/id/person/be12caa5-cb65-fe01-dea0-2b296dd4d4eb> a foaf:Person ;
-    foaf:familyName "Masi" ;
-    foaf:givenName "A" ;
-    foaf:name "A Masi" .
-
-<https://w3id.org/lod-am/id/person/f42db64b-24d1-d71d-49f9-04c7004e579a> a foaf:Person ;
-    foaf:familyName "Balossi Restelli" ;
-    foaf:givenName "F" ;
-    foaf:name "F Balossi Restelli" .
-
-<https://w3id.org/lod-am/id/person/f6d4a1f5-1b85-18f0-2ad3-e6303a753384> a foaf:Person ;
-    foaf:familyName "Marzaioli" ;
-    foaf:givenName "F" ;
-    foaf:name "F Marzaioli" .
-
-<https://w3id.org/lod-am/id/pub/rothman2002tepe> a fabio:Book,
+<https://w3id.org/lod-am/id/pub/34a00ea9-6ce2-4ddd-870c-8f3490a391e4> a fabio:Book,
         crm:E31_Document ;
     prism:volume "112" ;
-    dcterms:creator <https://w3id.org/lod-am/id/person/3892bdd3-278e-afc9-8ff7-fb614b518a28>,
-        <https://w3id.org/lod-am/id/person/59b567ff-02b9-1d1f-c64c-a55145191726> ;
+    dc:creator "Rothman, Mitchell S; Peasnall, Brian" ;
     dcterms:identifier "rothman2002tepe" ;
     dcterms:publisher "UPenn Museum of Archaeology" ;
     dcterms:title "Tepe Gawra: the evolution of a small, prehistoric center in northern Iraq" ;
     fabio:hasPublicationYear "2002"^^xsd:gYear .
 
-<https://w3id.org/lod-am/id/pub/vignola2019changes> a fabio:JournalArticle,
+<https://w3id.org/lod-am/id/pub/b7336a24-915a-4eed-be86-2bdaf31867b2> a fabio:JournalArticle,
         crm:E31_Document ;
     prism:endingPage "282" ;
     prism:issueIdentifier "456" ;
+    prism:publicationName "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms" ;
     prism:startingPage "276" ;
-    dcterms:creator <https://w3id.org/lod-am/id/person/299438b2-763d-bec6-db12-1b2a25a39871>,
-        <https://w3id.org/lod-am/id/person/2de71a12-b5f8-117f-0fe7-61f06b23a829>,
-        <https://w3id.org/lod-am/id/person/47ab4d6f-cfca-5149-b920-c3d5294632cd>,
-        <https://w3id.org/lod-am/id/person/75f91b3e-1ffd-3bbb-a664-8eca4ff0e502>,
-        <https://w3id.org/lod-am/id/person/8099af01-2278-5a19-78ac-f62d7efec879>,
-        <https://w3id.org/lod-am/id/person/97ac280c-e3a8-c242-8c5c-24fffc4ca7bf>,
-        <https://w3id.org/lod-am/id/person/be12caa5-cb65-fe01-dea0-2b296dd4d4eb>,
-        <https://w3id.org/lod-am/id/person/f42db64b-24d1-d71d-49f9-04c7004e579a>,
-        <https://w3id.org/lod-am/id/person/f6d4a1f5-1b85-18f0-2ad3-e6303a753384> ;
+    dc:creator "Vignola, C; Marzaioli, F; Balossi Restelli, F; Di Nocera, Gian Maria; Frangipane, M; Masi, A; Passariello, I; Sadori, L; Terrasi, F" ;
     dcterms:identifier "vignola2019changes" ;
-    dcterms:isPartOf <https://w3id.org/lod-am/id/journal/ce0e8893-7bb9-0f79-012d-7362a4112b39> ;
     dcterms:title "Changes in the Near Eastern chronology between the 5th and the 3rd millennium BC: New AMS 14C dates from Arslantepe (Turkey)" ;
     fabio:hasPublicationYear "2019"^^xsd:gYear .
 
@@ -7044,7 +6954,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/386ff65e-38b4-4e1c-ac38-963e244ab245> a crm:E22_Human-Made_Object ;
@@ -7054,7 +6964,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a9bd30fe-194a-49f6-9494-18ac4fbb674a> ;
     crm:P3_has_note "Axt" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/3c50f5be-4029-4911-af95-6bb65442d6df> a crm:E22_Human-Made_Object ;
@@ -7064,7 +6974,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/6e7f3e75-af89-42aa-8afa-aa0c403d81ca> ;
     crm:P3_has_note "Dolch" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/3d0fee13-7129-4469-9cab-413bdfa7bbeb> a crm:E22_Human-Made_Object ;
@@ -7073,7 +6983,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/3d0fee13-7129-4469-9cab-413bdfa7bbeb/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/3ea27ec7-1e3c-4c54-9a4b-acee8c61e249> a crm:E22_Human-Made_Object ;
@@ -7083,7 +6993,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/4e7e0f9d-8f79-4b99-986a-25777d0afbb1> a crm:E22_Human-Made_Object ;
@@ -7093,7 +7003,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a9bd30fe-194a-49f6-9494-18ac4fbb674a> ;
     crm:P3_has_note "Axt" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/6b9acc5d-b501-4e6a-9bff-e63c8da5145a> a crm:E22_Human-Made_Object ;
@@ -7103,7 +7013,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/6e7f3e75-af89-42aa-8afa-aa0c403d81ca> ;
     crm:P3_has_note "Messer" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/6ec60c33-6dc1-484f-b578-43f0aed89dde> a crm:E22_Human-Made_Object ;
@@ -7113,7 +7023,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a9bd30fe-194a-49f6-9494-18ac4fbb674a> ;
     crm:P3_has_note "Axt" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/6ecabf90-1ecd-49f0-a366-379a356ae2c0> a crm:E22_Human-Made_Object ;
@@ -7123,7 +7033,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/6e7f3e75-af89-42aa-8afa-aa0c403d81ca> ;
     crm:P3_has_note "Dolch" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/7f57d6c3-09f3-415d-a71a-4aae8197bd43> a crm:E22_Human-Made_Object ;
@@ -7133,7 +7043,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/f57ba98b-5d3f-4626-94dd-d7a1ab654627> ;
     crm:P3_has_note "Tuellenmeissel" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/83a82b77-02b5-4aac-b2f3-8903d97cd0cf> a crm:E22_Human-Made_Object ;
@@ -7142,7 +7052,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/83a82b77-02b5-4aac-b2f3-8903d97cd0cf/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/20fba788-5ca7-4cd7-80dc-7f43234a2fa7> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/8519e91a-5f32-48f1-b27c-7b10743c2557> a crm:E22_Human-Made_Object ;
@@ -7152,7 +7062,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/8617989c-e99b-4e81-8b57-e707b8dc85c5> a crm:E22_Human-Made_Object ;
@@ -7162,7 +7072,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/35d292b4-169a-4847-8ac5-428c9ca72ac5> ;
     crm:P3_has_note "Pfriem" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/89e70a5b-b125-4125-be33-6e423915c675> a crm:E22_Human-Made_Object ;
@@ -7171,7 +7081,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/89e70a5b-b125-4125-be33-6e423915c675/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/92131cbc-ddfc-4407-94ac-8cac4f613a89> a crm:E22_Human-Made_Object ;
@@ -7180,7 +7090,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/92131cbc-ddfc-4407-94ac-8cac4f613a89/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/a4874ab7-97be-4315-b2da-aeeaadb38b15> a crm:E22_Human-Made_Object ;
@@ -7190,7 +7100,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a9bd30fe-194a-49f6-9494-18ac4fbb674a> ;
     crm:P3_has_note "Axt" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/b759279f-093a-46c7-8d81-1191e4ce736f> a crm:E22_Human-Made_Object ;
@@ -7200,7 +7110,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/b824e657-6bcd-4b21-b220-a9da9858f007> a crm:E22_Human-Made_Object ;
@@ -7209,7 +7119,7 @@
     crm:P1_is_identified_by <https://w3id.org/lod-am/id/find/b824e657-6bcd-4b21-b220-a9da9858f007/old_identifier> ;
     crm:P2_has_type <https://w3id.org/lod-am/id/type/20fba788-5ca7-4cd7-80dc-7f43234a2fa7> ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869> .
 
 <https://w3id.org/lod-am/id/find/d22a482b-a2a2-4d44-b025-3c005e1e8d5f> a crm:E22_Human-Made_Object ;
@@ -7219,7 +7129,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/a1540470-f7ef-43ed-842b-874d8a0556ea> ;
     crm:P3_has_note "Lanze" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/find/d463ac30-f668-4260-8e26-ccb03ea7a982> a crm:E22_Human-Made_Object ;
@@ -7229,7 +7139,7 @@
     crm:P2_has_type <https://w3id.org/lod-am/id/type/20fba788-5ca7-4cd7-80dc-7f43234a2fa7> ;
     crm:P3_has_note "Schwert" ;
     crm:P45_consists_of aat:300241441 ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> ;
     crmarchaeo:AP21i_is_contained_in <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d> .
 
 <https://w3id.org/lod-am/id/period/7d79372b-75ec-4c49-a8f7-0806fccd4b43> a crm:E4_Period ;
@@ -7278,7 +7188,7 @@
         "flat chisel, wedge"@en .
 
 <https://w3id.org/lod-am/id/chronology/83070ad2-1af8-4fb0-8952-669a2fc670d4> a skos:ConceptScheme ;
-    dcterms:source <https://w3id.org/lod-am/id/pub/rothman2002tepe> ;
+    dcterms:source <https://w3id.org/lod-am/id/pub/34a00ea9-6ce2-4ddd-870c-8f3490a391e4> ;
     skos:prefLabel "Tepe Gawra Stufen"@de,
         "Tepe Gawra periods"@en .
 
@@ -7377,7 +7287,7 @@
         "single-bladed shaft-hole axe"@en .
 
 <https://w3id.org/lod-am/id/chronology/bffcc2eb-7e52-46f8-86cd-2f552b07a4d1> a skos:ConceptScheme ;
-    dcterms:source <https://w3id.org/lod-am/id/pub/vignola2019changes> ;
+    dcterms:source <https://w3id.org/lod-am/id/pub/b7336a24-915a-4eed-be86-2bdaf31867b2> ;
     skos:prefLabel "Arslantepe Stufen"@de,
         "Arslantepe periods"@en .
 
@@ -7454,17 +7364,14 @@
     crm:P46i_forms_part_of <https://w3id.org/lod-am/id/site/fc9ee3ea-41b1-4c3d-a174-d553b81bd6d8> ;
     crm:P8i_witnessed <https://w3id.org/lod-am/id/period/561b5ede-c714-41f7-afc2-e7aa41cf175f> .
 
-<https://doi.org/10.3406/paleo.2002.4745> a fabio:JournalArticle,
+<https://w3id.org/lod-am/id/pub/acded39b-b1c9-4a8f-a468-2559a43bd62d> a fabio:JournalArticle,
         crm:E31_Document ;
     prism:doi "10.3406/paleo.2002.4745" ;
     prism:endingPage "69" ;
+    prism:publicationName "Paléorient" ;
     prism:startingPage "43" ;
-    dcterms:creator <https://w3id.org/lod-am/id/person/06526ecd-3514-e73d-8319-d69407da0f91>,
-        <https://w3id.org/lod-am/id/person/0d004b44-2459-f7cb-3516-2585a6b0ac2e>,
-        <https://w3id.org/lod-am/id/person/2583816f-634a-51d5-7b0e-ae4256575fa2>,
-        <https://w3id.org/lod-am/id/person/8738a59c-1153-45a6-bb11-21fe6f82b5ac> ;
+    dc:creator "Hauptmann, Andreas; Schmitt-Strecker, Sigrid; Begemann, Friedrich; Palmieri, Alberto M" ;
     dcterms:identifier "hauptmann2002chemical" ;
-    dcterms:isPartOf <https://w3id.org/lod-am/id/journal/15f29ad9-015e-9ff8-d36f-95a83e016c8d> ;
     dcterms:publisher "JSTOR" ;
     dcterms:title "Chemical composition and lead isotopy of metal objects from the \"Royal\" Tomb and other related finds at Arslantepe, Eastern Anatolia" ;
     fabio:hasPublicationYear "2002"^^xsd:gYear .
