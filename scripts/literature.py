@@ -33,7 +33,7 @@ GROUP = 6765723
 CACHE = ROOT / ".cache" / "zotero" / f"group-{GROUP}.json"
 BASE = "https://w3id.org/lod-am/id/"
 FABIO_CLASS = {"journalArticle": "JournalArticle", "book": "Book", "bookSection": "BookChapter",
-               "thesis": "Thesis", "conferencePaper": "ConferencePaper"}
+               "thesis": "Thesis", "conferencePaper": "ConferencePaper", "dataset": "Dataset"}
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 OTHERS = ("others", "et al.", "u. a.")      # how Zotero entries say "and others"
 
