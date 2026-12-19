@@ -3,8 +3,8 @@
 --
 
 
--- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+-- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -496,10 +496,27 @@ CREATE TABLE cau.period (
     period_id integer NOT NULL,
     id_uuid uuid DEFAULT gen_random_uuid() NOT NULL,
     culture_id integer NOT NULL,
+    periodo_id text[],
+    remarks text,
     CONSTRAINT period_min_max_check CHECK ((min >= max)),
     CONSTRAINT period_period_de_check CHECK ((btrim(period_de) <> ''::text)),
-    CONSTRAINT period_period_en_check CHECK ((btrim(period_en) <> ''::text))
+    CONSTRAINT period_period_en_check CHECK ((btrim(period_en) <> ''::text)),
+    CONSTRAINT period_periodo_id_check CHECK (((periodo_id IS NULL) OR ((cardinality(periodo_id) > 0) AND (array_to_string(periodo_id, ' '::text) ~ '^p0[a-z0-9]{9}( p0[a-z0-9]{9})*$'::text) AND (cardinality(periodo_id) = array_length(regexp_split_to_array(array_to_string(periodo_id, ' '::text), ' '::text), 1)))))
 );
+
+
+--
+-- Name: COLUMN period.periodo_id; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON COLUMN cau.period.periodo_id IS 'PeriodO ids of the periods this phase is or is dated by (http://n2t.net/ark:/99152/<id>); NULL = none';
+
+
+--
+-- Name: COLUMN period.remarks; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON COLUMN cau.period.remarks IS 'Public note on the phase (how its dates were derived, their limits); published as crm:P3_has_note; NULL = none';
 
 
 --
@@ -914,14 +931,14 @@ INSERT INTO cau.part (part_id, part_de, part_en, remarks, id_uuid, code) VALUES 
 -- Data for Name: period; Type: TABLE DATA; Schema: cau; Owner: -
 --
 
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIC', 'Arslantepe VIC', 15, 2750, 2500, 38, 'da6081e3-c22c-43dc-99cf-9a2b834fca3f', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIB2', 'Arslantepe VIB2', 15, 2900, 2750, 53, '7d79372b-75ec-4c49-a8f7-0806fccd4b43', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIB1', 'Arslantepe VIB1', 15, 3000, 2900, 61, '561b5ede-c714-41f7-afc2-e7aa41cf175f', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 7', 'Tepe Gawra 7', 11, 3050, 2400, 63, '28287aff-a17e-4bf6-8f13-75ddb84a299a', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIA', 'Arslantepe VIA', 15, 3350, 3000, 68, '55526f31-ccc5-4c09-806f-c528a2d6f49e', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 8', 'Tepe Gawra 8', 11, 3750, 3600, 82, '0445fe50-49b2-433d-949b-5062a371994f', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 9', 'Tepe Gawra 9', 11, 3850, 3750, 85, '2a0eaaff-18d3-4aef-9f59-3a3431d28319', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VII', 'Arslantepe VII', 15, 3900, 3350, 87, 'b67708d0-02a7-4428-9d68-664111a537aa', 30);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIC', 'Arslantepe VIC', 15, 2750, 2500, 38, 'da6081e3-c22c-43dc-99cf-9a2b834fca3f', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIB2', 'Arslantepe VIB2', 15, 2900, 2750, 53, '7d79372b-75ec-4c49-a8f7-0806fccd4b43', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIB1', 'Arslantepe VIB1', 15, 3000, 2900, 61, '561b5ede-c714-41f7-afc2-e7aa41cf175f', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 7', 'Tepe Gawra 7', 11, 3050, 2400, 63, '28287aff-a17e-4bf6-8f13-75ddb84a299a', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIA', 'Arslantepe VIA', 15, 3350, 3000, 68, '55526f31-ccc5-4c09-806f-c528a2d6f49e', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 8', 'Tepe Gawra 8', 11, 3750, 3600, 82, '0445fe50-49b2-433d-949b-5062a371994f', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 9', 'Tepe Gawra 9', 11, 3850, 3750, 85, '2a0eaaff-18d3-4aef-9f59-3a3431d28319', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VII', 'Arslantepe VII', 15, 3900, 3350, 87, 'b67708d0-02a7-4428-9d68-664111a537aa', 30, NULL, NULL);
 
 
 --

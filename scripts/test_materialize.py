@@ -132,7 +132,18 @@ for kind, pred in (("closeMatch", SKOS.closeMatch), ("broadMatch", SKOS.broadMat
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.type WHERE aat_match = '{kind}' "
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.type_group WHERE aat_match = '{kind}' "
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.find_class WHERE aat_match = '{kind}'")}
-    same(f"type AAT {kind}", exp, set(g.subject_objects(pred)))
+    same(f"type AAT {kind}", exp, {(a, b) for a, b in g.subject_objects(pred) if str(a).startswith(BASE + "type/")})
+# Phases (with min/max, as the view emits them): PeriodO matches (round 30) and remarks (round 31; planning#74)
+PHASES = "FROM cau.period z JOIN cau.culture USING (culture_id) JOIN cau.chronology_system USING (chronology_system_id) " \
+         "WHERE z.min IS NOT NULL AND z.max IS NOT NULL"
+same("phase PeriodO closeMatch (round 30)",
+     {(URIRef(f"{BASE}period/{u}"), URIRef(f"http://n2t.net/ark:/99152/{p}"))
+      for u, p in sql(f"SELECT z.id_uuid, unnest(z.periodo_id) {PHASES}")},
+     {(a, b) for a, b in g.subject_objects(SKOS.closeMatch) if str(a).startswith(BASE + "period/")})
+same("remarks of phases as notes (P3, round 31)",
+     {(URIRef(f"{BASE}period/{u}"), Literal(n))
+      for u, n in sql(f"SELECT z.id_uuid, btrim(z.remarks) {PHASES} AND btrim(coalesce(z.remarks, '')) <> ''")},
+     {(a, n) for a, n in g.subject_objects(CRM.P3_has_note) if str(a).startswith(BASE + "period/")})
 
 # Features: all, with labels; A2 exactly for those with finds; part of the site and the kurgan
 CRMA = Namespace("http://www.cidoc-crm.org/extensions/crmarchaeo/")

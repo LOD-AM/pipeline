@@ -90,6 +90,9 @@ the graph: say which triples change and why in the PR.
   `prism:doi`), authors/editors one string (`dc:creator`/`dc:contributor`), journal `prism:publicationName`; no person or
   journal IRIs. `KG_COMMIT` moved with it (knowledge-graph `266fe48`): each alone fails the other's checks. The full
   graph's `canonical_sha256` changes on purpose (fixture: `900fa268…`, 6,154 triples; only literature triples changed).
+- Phases (planning#74, 2026-12-19): `period.periodo_id` (ingest round 30) → `skos:closeMatch` to the PeriodO ARK,
+  `period.remarks` (round 31) → `crm:P3_has_note`. Needs both rounds in the live database before the views can run (the
+  fixture is rebuilt with them). With the columns empty the full graph is unchanged (checked on ingest's dump: `make compare`).
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
