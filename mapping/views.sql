@@ -107,8 +107,20 @@ SELECT iri('period', z.id_uuid) AS period_iri,
        '-' || trim_scale(z.min)::text AS begin_year,
        '-' || trim_scale(z.max)::text   AS end_year,
        iri('culture', c.id_uuid) AS culture_iri,
-       iri('chronology', t.id_uuid) AS chronology_iri
+       iri('chronology', t.id_uuid) AS chronology_iri,
+       clean(z.remarks) AS note             -- public remark on the phase (ingest round 31; planning#74)
 FROM cau.period z
+JOIN cau.culture c ON c.culture_id = z.culture_id
+JOIN cau.chronology_system t ON t.chronology_system_id = z.chronology_system_id
+WHERE z.min IS NOT NULL AND z.max IS NOT NULL;
+
+-- The PeriodO periods a phase is or is dated by (ingest round 30, `period.periodo_id`): skos:closeMatch to each ARK
+-- (knowledge-graph CONVENTIONS "Local periods"; owner, 2026-12-19, planning#74). Only phases the view `period` emits.
+CREATE VIEW period_periodo AS
+SELECT iri('period', z.id_uuid) AS period_iri,
+       'http://n2t.net/ark:/99152/' || p.id AS periodo_iri
+FROM cau.period z
+CROSS JOIN LATERAL unnest(z.periodo_id) AS p(id)
 JOIN cau.culture c ON c.culture_id = z.culture_id
 JOIN cau.chronology_system t ON t.chronology_system_id = z.chronology_system_id
 WHERE z.min IS NOT NULL AND z.max IS NOT NULL;

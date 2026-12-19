@@ -135,7 +135,16 @@ map:Period a rr:TriplesMap ;
     rr:predicateObjectMap [ rr:predicate crm:P9i_forms_part_of ;
         rr:objectMap [ rr:column "culture_iri" ; rr:termType rr:IRI ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:inScheme ;
-        rr:objectMap [ rr:column "chronology_iri" ; rr:termType rr:IRI ] ] .
+        rr:objectMap [ rr:column "chronology_iri" ; rr:termType rr:IRI ] ] ;
+    # the phase's remark (ingest round 31; knowledge-graph CONVENTIONS "Local periods")
+    rr:predicateObjectMap [ rr:predicate crm:P3_has_note ; rr:objectMap [ rr:column "note" ] ] .
+
+# A phase matches the PeriodO periods it is or is dated by (ingest round 30; owner, 2026-12-19, planning#74)
+map:PeriodPeriodO a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT period_iri, periodo_iri FROM lodam_rdf.period_periodo" ] ;
+    rr:subjectMap [ rr:column "period_iri" ] ;
+    rr:predicateObjectMap [ rr:predicate skos:closeMatch ;
+        rr:objectMap [ rr:column "periodo_iri" ; rr:termType rr:IRI ] ] .
 
 # The culture consists of its phases (both directions stated: no inference)
 map:CulturePhases a rr:TriplesMap ;
