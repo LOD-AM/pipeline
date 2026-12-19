@@ -22,6 +22,11 @@ if ! run "$BIN/pg_ctl -D '$WORK/data' status" > /dev/null 2>&1; then
 fi
 $PSQL -c "DROP DATABASE IF EXISTS $DB" -c "CREATE DATABASE $DB"
 $PSQL -d $DB -c "CREATE EXTENSION postgis"
+# An export made in pgAdmin grants to roles of the live server (lodam_pipeline): create them here, without login,
+# so the grants load (the throwaway cluster only; nothing connects as them)
+for r in $(grep -oE '^(GRANT|REVOKE) .* (TO|FROM) [a-z_][a-z0-9_]*;' "$DUMP" | sed -E 's/.* ([a-z_][a-z0-9_]*);$/\1/' | sort -u | grep -vx 'postgres\|public'); do
+  $PSQL -c "DO \$\$ BEGIN CREATE ROLE $r NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END \$\$" > /dev/null
+done
 $PSQL -d $DB -f "$DUMP" > /dev/null
 # Citation key -> publication IRI, from the Zotero snapshot (ingest#12); the views link finds and analyses with it
 python3 scripts/literature.py map "$BUILD" $PSQL -d $DB
