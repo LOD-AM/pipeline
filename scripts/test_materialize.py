@@ -274,7 +274,9 @@ same("measurements not detected", exp_nd, set(g.subjects(CRM.P2_has_type, URIRef
 bad = [m for m, v in exp_value.items() if str(g.value(m, QUDT.numericValue)) != v]
 if bad:
     errors.append(f"{len(bad)} values differ from the source, e.g. {bad[:2]}")
-if any(str(m).endswith("/cu") for m in measurements):
+# Cu of other objects (e.g. a tin-lead find) is published as reported; only copper-base Cu must be absent
+copper_cu = {URIRef(f"{BASE}analysis/{r[0]}/cu") for r in rows if r[2] == "copper_base"}
+if copper_cu & measurements:
     errors.append("Cu measurement of a copper-base object emitted")
 RATIOS = [("pb206_pb204", "pb206_204"), ("pb207_pb204", "pb207_204"), ("pb208_pb204", "pb208_204"),
           ("pb207_pb206", "pb207_206"), ("pb208_pb206", "pb208_206"), ("pb204_pb206", "pb204_206")]
