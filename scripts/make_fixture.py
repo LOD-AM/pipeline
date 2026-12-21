@@ -37,7 +37,8 @@ ZOTERO = ROOT / ".cache" / "zotero" / "group-6765723.json"
 SEED_TABLES = ["find", "chemical_analysis", "lead_isotope_analysis", "analysed_element"]
 # Foreign keys also followed backwards (parent kept → keep its children), because the RDF links the
 # parent to them: a culture consists of all its phases (crm:P9_consists_of), not only the dated ones
-INWARD = {("period", "culture")}
+INWARD = {("period", "culture"),
+          ("chemical_analysis_marker", "chemical_analysis")}   # an analysis with the markers of its empty cells (ingest planning#97)
 # Code lists no foreign key points to, which the views read whole (lead isotope ratio columns)
 WHOLE_TABLES = ["isotope_ratio"]
 
