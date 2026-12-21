@@ -93,6 +93,8 @@ the graph: say which triples change and why in the PR.
 - Phases (planning#74, 2026-12-19): `period.periodo_id` (ingest round 30) → `skos:closeMatch` to the PeriodO ARK,
   `period.remarks` (round 31) → `crm:P3_has_note`. Needs both rounds in the live database before the views can run (the
   fixture is rebuilt with them). With the columns empty the full graph is unchanged (checked on ingest's dump: `make compare`).
+- `KG_COMMIT` → knowledge-graph `23c5a4a` (2026-12-21): the pin `266fe48` predates the shapes for phases (PeriodO
+  `skos:closeMatch`, `P3_has_note`), so every run failed SHACL (7 violations) once round 30 was live (2026-12-20, 2026-12-21).
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
