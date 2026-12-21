@@ -256,13 +256,18 @@ LEFT JOIN cau.lab l USING (lab_id);
 -- Element measurements (ingest#4): values as reported (incl. 0). An element the publication analysed
 -- (cau.analysed_element) with a NULL value = not detected; an element not analysed: nothing (owner,
 -- planning#27 round 3). All Cu of copper-base objects (find material code copper_base) dropped.
+-- A NULL cell with a printed marker (cau.chemical_analysis_marker, planning#97): "<x"/"≤x" (upper_limit) = only the
+-- upper limit (knowledge-graph CONVENTIONS "Analytics": maximum value exclusive / inclusive); any other marker (main
+-- component, traces, ">x") = no measurement at all, neither a value nor "not detected"; the marker stays in the analysis note.
 -- wt % = mass fraction. ChEBI ids from cau.element (knowledge-graph tools/chebi.tsv).
 CREATE VIEW measurement AS
 SELECT iri('analysis', c.id_uuid) AS analysis_iri,
        iri('analysis', c.id_uuid) || '/' || e.element_code AS measurement_iri,
        'http://purl.obolibrary.org/obo/' || e.chebi_id AS element_iri,
        v.v::text AS value,
-       (v.v IS NULL) AS not_detected
+       (v.v IS NULL AND mk.upper_limit IS NULL) AS not_detected,
+       mk.upper_limit::text AS upper_limit,
+       (mk.marker ~ '^\s*≤') AS limit_inclusive
 FROM cau.chemical_analysis c
 JOIN cau.find x ON x.site_id = c.site_id AND x.find_id = c.find_id
 LEFT JOIN cau.material m ON m.material_id = x.material_id
@@ -271,7 +276,10 @@ CROSS JOIN LATERAL (VALUES   -- the element columns (one per element, as entered
     ('fe', c.fe), ('ni', c.ni), ('co', c.co), ('mn', c.mn), ('au', c.au), ('p', c.p), ('te', c.te), ('se', c.se), ('s', c.s)) AS v(el, v)
 JOIN cau.element e ON e.element_code = v.el
 JOIN cau.analysed_element ae ON ae.literature_id = c.literature_id AND ae.element_code = v.el
-WHERE NOT (v.el = 'cu' AND m.code IS NOT DISTINCT FROM 'copper_base');
+LEFT JOIN cau.chemical_analysis_marker mk
+       ON (mk.site_id, mk.chemical_analysis_id, mk.part_id, mk.element_code) = (c.site_id, c.chemical_analysis_id, c.part_id, v.el)
+WHERE NOT (v.el = 'cu' AND m.code IS NOT DISTINCT FROM 'copper_base')
+  AND NOT (mk.element_code IS NOT NULL AND mk.upper_limit IS NULL);
 
 -- Lead isotope ratios (knowledge-graph#14): only ratios reported; nuclides (Wikidata) from cau.isotope_ratio ------
 CREATE VIEW isotope_ratio AS

@@ -256,7 +256,12 @@ rows = sql("SELECT c.id_uuid, c.literature_id, coalesce(m.code, ''), " + ", ".jo
            + " FROM cau.chemical_analysis c JOIN cau.find x USING (site_id, find_id) LEFT JOIN cau.material m ON m.material_id = x.material_id")
 # which elements each publication analysed: the owner's list (cau.analysed_element, planning#27 round 3)
 analysed = {(r[0], r[1]) for r in sql("SELECT literature_id, element_code FROM cau.analysed_element")}
-exp_value, exp_nd = {}, set()
+# printed markers of empty cells (cau.chemical_analysis_marker, ingest planning#97): "<x" / "≤x" = the upper limit only,
+# any other marker = no measurement at all
+markers = {(u, e): (lim, mk.lstrip().startswith("≤")) for u, e, lim, mk in sql(
+    "SELECT c.id_uuid, m.element_code, coalesce(m.upper_limit::text, ''), m.marker FROM cau.chemical_analysis_marker m "
+    "JOIN cau.chemical_analysis c USING (chemical_analysis_id, part_id, site_id)")}
+exp_value, exp_nd, exp_limit = {}, set(), {}
 for r in rows:
     for i, e in enumerate(ELEMENTS):
         v = r[3 + i]
@@ -266,9 +271,17 @@ for r in rows:
         if v != "-":
             exp_value[m] = v                          # as reported
         elif (r[1], e) in analysed:
-            exp_nd.add(m)                             # not detected
+            lim, inclusive = markers.get((r[0], e), (None, False))
+            if lim:
+                exp_limit[m] = (lim, inclusive)      # below a limit
+            elif lim is None:
+                exp_nd.add(m)                         # not detected
+            # else: another marker (main component, traces, ">x"): no measurement
 measurements = set(g.subjects(RDF.type, AFR.AFR_0002099))
-same("element measurements (mass fraction)", set(exp_value) | exp_nd, measurements)
+same("element measurements (mass fraction)", set(exp_value) | exp_nd | set(exp_limit), measurements)
+same("measurements below a limit (maximum value exclusive \"<x\" / inclusive \"≤x\")",
+     {(m, AFX.AFX_0000676 if inc else AFX.AFX_0000675, lim) for m, (lim, inc) in exp_limit.items()},
+     {(m, p, str(o)) for p in (AFX.AFX_0000675, AFX.AFX_0000676) for m, o in g.subject_objects(p)})
 same("measurements with a value", set(exp_value), set(g.subjects(QUDT.numericValue, None)) & measurements)
 same("measurements not detected", exp_nd, set(g.subjects(CRM.P2_has_type, URIRef(BASE + "not_detected"))))
 bad = [m for m, v in exp_value.items() if str(g.value(m, QUDT.numericValue)) != v]

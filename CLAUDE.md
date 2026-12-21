@@ -95,6 +95,12 @@ the graph: say which triples change and why in the PR.
   fixture is rebuilt with them). With the columns empty the full graph is unchanged (checked on ingest's dump: `make compare`).
 - `KG_COMMIT` → knowledge-graph `23c5a4a` (2026-12-21): the pin `266fe48` predates the shapes for phases (PeriodO
   `skos:closeMatch`, `P3_has_note`), so every run failed SHACL (7 violations) once round 30 was live (2026-12-20, 2026-12-21).
+- Markers of empty cells (planning#97, 2026-12-21): ingest's `cau.chemical_analysis_marker` (change set 2026-12-21_18,
+  a schema change the owner pastes). `measurement`: "<x" → `afx:AFX_0000675`, "≤x" → `afx:AFX_0000676` (maximum value
+  exclusive / inclusive, decimal on the measurement; knowledge-graph 577cc5d, which replaced `AFX_0000331` + blank node:
+  Ontop does not emit a blank node's own triples); any other marker → no measurement; an empty cell without a marker
+  stays `:not_detected`. The views need the table: merge only once change set 18 is in the live database. Fixture
+  rebuilt (table only, no rows; graph unchanged).
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.

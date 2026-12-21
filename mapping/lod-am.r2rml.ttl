@@ -317,10 +317,23 @@ map:Measurement a rr:TriplesMap ;
     rr:predicateObjectMap [ rr:predicate qudt:unit ; rr:object <http://qudt.org/vocab/unit#PERCENT> ] .
 
 map:MeasurementValue a rr:TriplesMap ;
-    rr:logicalTable [ rr:sqlQuery "SELECT measurement_iri, value FROM lodam_rdf.measurement WHERE NOT not_detected" ] ;
+    rr:logicalTable [ rr:sqlQuery "SELECT measurement_iri, value FROM lodam_rdf.measurement WHERE value IS NOT NULL" ] ;
     rr:subjectMap [ rr:column "measurement_iri" ] ;
     rr:predicateObjectMap [ rr:predicate qudt:numericValue ;
         rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ] ] .
+
+# Below a limit (planning#97): printed "<x" maximum value exclusive, "≤x" inclusive (CONVENTIONS "Analytics")
+map:MeasurementLimitExclusive a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT measurement_iri, upper_limit FROM lodam_rdf.measurement WHERE upper_limit IS NOT NULL AND NOT limit_inclusive" ] ;
+    rr:subjectMap [ rr:column "measurement_iri" ] ;
+    rr:predicateObjectMap [ rr:predicate afx:AFX_0000675 ;                                   # maximum value exclusive
+        rr:objectMap [ rr:column "upper_limit" ; rr:datatype xsd:decimal ] ] .
+
+map:MeasurementLimitInclusive a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT measurement_iri, upper_limit FROM lodam_rdf.measurement WHERE upper_limit IS NOT NULL AND limit_inclusive" ] ;
+    rr:subjectMap [ rr:column "measurement_iri" ] ;
+    rr:predicateObjectMap [ rr:predicate afx:AFX_0000676 ;                                   # maximum value inclusive
+        rr:objectMap [ rr:column "upper_limit" ; rr:datatype xsd:decimal ] ] .
 
 # "Not detected" (knowledge-graph#21): no value, local type, also crm:E54_Dimension
 map:MeasurementNotDetected a rr:TriplesMap ;

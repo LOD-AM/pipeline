@@ -52,6 +52,44 @@ END $$;
 
 
 --
+-- Name: check_chemical_analysis_marker(); Type: FUNCTION; Schema: cau; Owner: -
+--
+
+CREATE FUNCTION cau.check_chemical_analysis_marker() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE bad text;
+BEGIN
+  IF TG_TABLE_NAME = 'chemical_analysis_marker' THEN
+    SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM cau.analysed_element a WHERE a.literature_id = c.literature_id
+                                 AND a.element_code = NEW.element_code) THEN 'its publication did not analyse it'
+                WHEN (to_jsonb(c) ->> NEW.element_code) IS NOT NULL THEN 'the analysis reports a value for it' END
+      INTO bad FROM cau.chemical_analysis c
+     WHERE (c.chemical_analysis_id, c.part_id, c.site_id) = (NEW.chemical_analysis_id, NEW.part_id, NEW.site_id);
+    IF bad IS NOT NULL THEN
+      RAISE EXCEPTION 'chemical_analysis_marker %/%@% %: %; a marker belongs to an empty cell of an analysed element',
+        NEW.chemical_analysis_id, NEW.part_id, NEW.site_id, NEW.element_code, bad;
+    END IF;
+  ELSIF TG_TABLE_NAME = 'chemical_analysis' THEN    -- a value entered in a cell that has a marker
+    SELECT string_agg(m.element_code, ', ') INTO bad FROM cau.chemical_analysis_marker m
+     WHERE (m.chemical_analysis_id, m.part_id, m.site_id) = (NEW.chemical_analysis_id, NEW.part_id, NEW.site_id)
+       AND (to_jsonb(NEW) ->> m.element_code) IS NOT NULL;
+    IF bad IS NOT NULL THEN
+      RAISE EXCEPTION 'chemical_analysis %/%@%: % has a value and a marker (chemical_analysis_marker); keep one',
+        NEW.chemical_analysis_id, NEW.part_id, NEW.site_id, bad;
+    END IF;
+  ELSE                                              -- an element removed from a publication's list while markers exist
+    IF EXISTS (SELECT 1 FROM cau.chemical_analysis_marker m JOIN cau.chemical_analysis c USING (chemical_analysis_id, part_id, site_id)
+               WHERE c.literature_id = OLD.literature_id AND m.element_code = OLD.element_code) THEN
+      RAISE EXCEPTION 'analysed_element %/%: analyses of this publication have markers for %; remove them first',
+        OLD.literature_id, OLD.element_code, OLD.element_code;
+    END IF;
+  END IF;
+  RETURN NULL;
+END $$;
+
+
+--
 -- Name: check_context_type(); Type: FUNCTION; Schema: cau; Owner: -
 --
 
@@ -240,6 +278,31 @@ CREATE TABLE cau.chemical_analysis (
     analysis_method_id integer DEFAULT 1 NOT NULL,
     CONSTRAINT chemical_analysis_analysis_no_reported_check CHECK (cau.is_reported_no(analysis_no_reported))
 );
+
+
+--
+-- Name: chemical_analysis_marker; Type: TABLE; Schema: cau; Owner: -
+--
+
+CREATE TABLE cau.chemical_analysis_marker (
+    site_id integer NOT NULL,
+    chemical_analysis_id integer NOT NULL,
+    part_id integer NOT NULL,
+    element_code text NOT NULL,
+    marker text NOT NULL,
+    upper_limit numeric,
+    id_uuid uuid DEFAULT gen_random_uuid() NOT NULL,
+    CONSTRAINT chemical_analysis_marker_limit_check CHECK (((upper_limit IS NOT NULL) = (marker ~ '^\s*[<≤]'::text))),
+    CONSTRAINT chemical_analysis_marker_marker_check CHECK ((btrim(marker) <> ''::text)),
+    CONSTRAINT chemical_analysis_marker_upper_limit_check CHECK ((upper_limit > (0)::numeric))
+);
+
+
+--
+-- Name: TABLE chemical_analysis_marker; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON TABLE cau.chemical_analysis_marker IS 'The marker printed in an empty element cell of a chemical analysis, as in the analysis remarks (planning#97). upper_limit set: below that limit (the RDF gives it as the maximum); empty: another marker (no value in the RDF). Empty cell without a row: not detected.';
 
 
 --
@@ -709,6 +772,12 @@ INSERT INTO cau.chemical_analysis (chemical_analysis_id, part_id, site_id, find_
 
 
 --
+-- Data for Name: chemical_analysis_marker; Type: TABLE DATA; Schema: cau; Owner: -
+--
+
+
+
+--
 -- Data for Name: chronology_system; Type: TABLE DATA; Schema: cau; Owner: -
 --
 
@@ -1038,6 +1107,22 @@ ALTER TABLE ONLY cau.analysis_method
 
 ALTER TABLE ONLY cau.chemical_analysis
     ADD CONSTRAINT chemical_analysis_id_uuid_key UNIQUE (id_uuid);
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_id_uuid_key; Type: CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_id_uuid_key UNIQUE (id_uuid);
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_pkey; Type: CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_pkey PRIMARY KEY (site_id, chemical_analysis_id, part_id, element_code);
 
 
 --
@@ -1472,10 +1557,31 @@ CREATE CONSTRAINT TRIGGER analysed_element_delete_trigger AFTER DELETE OR UPDATE
 
 
 --
+-- Name: analysed_element analysed_element_marker_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER analysed_element_marker_trigger AFTER DELETE OR UPDATE ON cau.analysed_element DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
+
+
+--
 -- Name: chemical_analysis chemical_analysis_analysed_element_trigger; Type: TRIGGER; Schema: cau; Owner: -
 --
 
 CREATE CONSTRAINT TRIGGER chemical_analysis_analysed_element_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_analysed_element();
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER chemical_analysis_marker_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis_marker DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
+
+
+--
+-- Name: chemical_analysis chemical_analysis_marker_value_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER chemical_analysis_marker_value_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
 
 
 --
@@ -1587,6 +1693,22 @@ ALTER TABLE ONLY cau.chemical_analysis
 
 ALTER TABLE ONLY cau.chemical_analysis
     ADD CONSTRAINT chemical_analysis_literature_id_fkey FOREIGN KEY (literature_id) REFERENCES cau.literature(literature_id) DEFERRABLE;
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_analysis_fkey; Type: FK CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_analysis_fkey FOREIGN KEY (chemical_analysis_id, part_id, site_id) REFERENCES cau.chemical_analysis(chemical_analysis_id, part_id, site_id) ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_element_code_fkey; Type: FK CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_element_code_fkey FOREIGN KEY (element_code) REFERENCES cau.element(element_code) DEFERRABLE;
 
 
 --
