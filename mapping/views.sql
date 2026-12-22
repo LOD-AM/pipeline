@@ -80,7 +80,7 @@ SELECT iri('feature', f.id_uuid) AS feature_iri,
        CASE WHEN p.id_uuid IS NOT NULL THEN iri('feature', p.id_uuid) END AS parent_iri,
        EXISTS (SELECT 1 FROM cau.find x WHERE x.site_id = f.site_id AND x.feature_id = f.feature_id) AS has_finds,
        clean(f.remarks)          AS note,
-       CASE WHEN z.id_uuid IS NOT NULL THEN iri('period', z.id_uuid) END AS period_iri
+       CASE WHEN z.min IS NOT NULL THEN iri('period', z.id_uuid) END AS period_iri   -- none for "unknown period"
 FROM cau.feature f
 JOIN cau.site s USING (site_id)
 JOIN cau.context_type i ON i.context_type_id = f.context_type_id
@@ -95,11 +95,12 @@ SELECT iri('site', s.id_uuid) AS site_iri,
 FROM cau.site_period sp
 JOIN cau.site s USING (site_id)
 JOIN cau.period z USING (period_id)
-WHERE clean(s.site_latin) IS NOT NULL;
+WHERE clean(s.site_latin) IS NOT NULL AND z.min IS NOT NULL;
 
 -- Phases (period), cultures, chronology systems (chronology_system): local E4_Period until PeriodO (ingest#7, ingest#17) --
 -- A culture consists of its phases; a phase is in its chronology system (one PeriodO collection
--- per source). period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
+-- per source). Phase, culture and system 0 stand for "unknown" (ingest change set 2026-12-22_88): no years, and not
+-- published: a context without a known phase has no crm:P8i_witnessed (CONVENTIONS "Dating"). period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
 CREATE VIEW period AS
 SELECT iri('period', z.id_uuid) AS period_iri,
        iri('period', z.id_uuid) || '/time_span' AS time_span_iri,
@@ -128,7 +129,8 @@ WHERE z.min IS NOT NULL AND z.max IS NOT NULL;
 CREATE VIEW culture AS
 SELECT iri('culture', c.id_uuid) AS culture_iri,
        clean(c.culture_en) AS label_en, clean(c.culture_de) AS label_de
-FROM cau.culture c;
+FROM cau.culture c
+WHERE c.culture_id <> 0;
 
 -- A chronology system names the publication it comes from (dcterms:source; owner 2026-11-19,
 -- knowledge-graph CONVENTIONS "Local periods": as a PeriodO collection's source).
@@ -138,7 +140,8 @@ SELECT iri('chronology', t.id_uuid) AS chronology_iri,
        pub.publication_iri
 FROM cau.chronology_system t
 LEFT JOIN cau.literature lit ON lit.literature_id = t.literature_id
-LEFT JOIN lodam_lit.publication pub ON pub.zotero_key = lit.zotero_key;
+LEFT JOIN lodam_lit.publication pub ON pub.zotero_key = lit.zotero_key
+WHERE t.chronology_system_id <> 0;
 
 -- Typology (ingest#10): classes (find_class), groups (type_group), types; local SKOS concepts ---
 -- skos:broader: type -> group or class; group -> broader group or class; classes are top concepts.
@@ -310,5 +313,5 @@ SELECT 'site', s.site_id::text, 'no geometry'
 FROM cau.site s
 WHERE clean(s.site_latin) IS NOT NULL AND s.geometry IS NULL
 UNION ALL
-SELECT 'period', z.period_id::text, 'no min/max (no time-span)'
+SELECT 'period', z.period_id::text, 'no min/max: unknown period, not published'
 FROM cau.period z WHERE z.min IS NULL OR z.max IS NULL;
