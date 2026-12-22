@@ -163,25 +163,25 @@ same("feature → kurgan", {(URIRef(f"{BASE}feature/{f}"), URIRef(f"{BASE}featur
          "ON p.site_id = f.site_id AND p.feature_id = f.part_of_feature_id")},
      {(a, b) for a, b in g.subject_objects(CRM.P46i_forms_part_of) if "/feature/" in str(b)})
 
-# Dating: features and site periods witness their phase only; the culture consists of its phases (ingest#17)
+# Dating: features and site periods witness their phase only, nothing if it is unknown (phase 0, no min/max); the culture consists of its phases (ingest#17)
 exp_dating = set()
-for kind, q in (("feature", "SELECT f.id_uuid, z.id_uuid FROM cau.feature f JOIN cau.period z USING (period_id)"),
+for kind, q in (("feature", "SELECT f.id_uuid, z.id_uuid FROM cau.feature f JOIN cau.period z USING (period_id) WHERE z.min IS NOT NULL"),
                 ("site", "SELECT s.id_uuid, z.id_uuid FROM cau.site_period p JOIN cau.site s USING (site_id) "
-                         "JOIN cau.period z USING (period_id)")):
+                         "JOIN cau.period z USING (period_id) WHERE z.min IS NOT NULL")):
     for u, z in sql(q):
         exp_dating.add((URIRef(f"{BASE}{kind}/{u}"), URIRef(f"{BASE}period/{z}")))
 same("dating (P8i_witnessed → phase)", exp_dating, set(g.subject_objects(CRM.P8i_witnessed)))
 phases = {(URIRef(f"{BASE}period/{z}"), URIRef(f"{BASE}culture/{c}")) for z, c in
-          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id)")}
+          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id) WHERE z.min IS NOT NULL")}
 same("phase → culture (P9i)", phases, set(g.subject_objects(CRM.P9i_forms_part_of)) - {
      (a, b) for a, b in g.subject_objects(CRM.P9i_forms_part_of) if "/period/" not in str(a)})
 same("culture → phase (P9)", {(c, z) for z, c in phases}, set(g.subject_objects(CRM.P9_consists_of)))
 same("phase → chronology (skos:inScheme)", {(URIRef(f"{BASE}period/{z}"), URIRef(f"{BASE}chronology/{t}")) for z, t in
-     sql("SELECT z.id_uuid, t.id_uuid FROM cau.period z JOIN cau.chronology_system t USING (chronology_system_id)")},
+     sql("SELECT z.id_uuid, t.id_uuid FROM cau.period z JOIN cau.chronology_system t USING (chronology_system_id) WHERE z.min IS NOT NULL")},
      {(a, b) for a, b in g.subject_objects(SKOS.inScheme) if "/chronology/" in str(b)})
 same("periods (period, E4 with time-span)", iris("period", "SELECT id_uuid FROM cau.period WHERE min IS NOT NULL AND max IS NOT NULL"),
      {s for s in g.subjects(RDF.type, CRM.E4_Period) if "/period/" in str(s)})
-same("cultures (E4)", iris("culture", "SELECT id_uuid FROM cau.culture"),
+same("cultures (E4)", iris("culture", "SELECT id_uuid FROM cau.culture WHERE culture_id <> 0"),
      {s for s in g.subjects(RDF.type, CRM.E4_Period) if "/culture/" in str(s)})
 for u, lo, hi in sql("SELECT id_uuid, trim_scale(min)::text, trim_scale(max)::text FROM cau.period WHERE min IS NOT NULL"):
     ts = URIRef(f"{BASE}period/{u}/time_span")
