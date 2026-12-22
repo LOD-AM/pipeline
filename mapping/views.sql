@@ -167,6 +167,9 @@ JOIN cau.find_class fc ON fc.find_class_id = t.find_class_id;
 -- (find_no_reported "-"; owner, planning#27 round 4). find_no_reported is the identifier the source records (ingest#34);
 -- find_id is internal and never published. drawing_no_reported = drawing number in the publication, dropped
 -- when it repeats find_no_reported (ingest#13). AAT only via the type's match.
+-- type_as_reported = what the publication calls the object (planning#108), beside the assigned type; "-" = no name
+-- printed, NULL = not recorded yet: both give nothing. Read through to_jsonb, so the view also builds on a database from
+-- before the column (ingest change set 2026-12-22_28).
 -- Context: the feature (AP21i) or, without a feature, the site's place (P53, knowledge-graph#19).
 CREATE VIEW find AS
 SELECT iri('find', x.id_uuid) AS find_iri,
@@ -180,6 +183,8 @@ SELECT iri('find', x.id_uuid) AS find_iri,
        n.old,
        CASE WHEN n.drawing IS NOT NULL THEN iri('find', x.id_uuid) || '/drawing_number' END AS drawing_iri,
        n.drawing,
+       CASE WHEN n.name IS NOT NULL THEN iri('find', x.id_uuid) || '/object_name_as_reported' END AS name_iri,
+       n.name AS as_reported,
        -- material: base metal of the object (find.material_id, its AAT id in cau.material; ingest#13, planning#27)
        CASE WHEN m.aat_id IS NOT NULL THEN 'http://vocab.getty.edu/aat/' || m.aat_id END AS material_iri,
        pub.publication_iri
@@ -191,7 +196,8 @@ JOIN cau.type t USING (type_id)
 LEFT JOIN cau.feature f ON f.site_id = x.site_id AND f.feature_id = x.feature_id
 LEFT JOIN cau.material m ON m.material_id = x.material_id
 CROSS JOIN LATERAL (SELECT reported(x.find_no_reported) AS old,
-       CASE WHEN clean(x.drawing_no_reported) IS DISTINCT FROM clean(x.find_no_reported) THEN clean(x.drawing_no_reported) END AS drawing) n
+       CASE WHEN clean(x.drawing_no_reported) IS DISTINCT FROM clean(x.find_no_reported) THEN clean(x.drawing_no_reported) END AS drawing,
+       reported(to_jsonb(x) ->> 'type_as_reported') AS name) n
 WHERE clean(s.site_latin) IS NOT NULL;
 
 -- Labs (ingest#5) with their ROR id (CONVENTIONS "Analytics": E74_Group, owl:sameAs ROR) ----------------------------

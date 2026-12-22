@@ -232,7 +232,9 @@ map:Find a rr:TriplesMap ;
     rr:predicateObjectMap [ rr:predicate crm:P1_is_identified_by ;
         rr:objectMap [ rr:column "old_iri" ; rr:termType rr:IRI ] ] ;
     rr:predicateObjectMap [ rr:predicate crm:P1_is_identified_by ;
-        rr:objectMap [ rr:column "drawing_iri" ; rr:termType rr:IRI ] ] .
+        rr:objectMap [ rr:column "drawing_iri" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P1_is_identified_by ;
+        rr:objectMap [ rr:column "name_iri" ; rr:termType rr:IRI ] ] .
 
 map:FindOldIdentifier a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT old_iri, old FROM lodam_rdf.find WHERE old_iri IS NOT NULL" ] ;
@@ -247,6 +249,14 @@ map:FindDrawing a rr:TriplesMap ;
     rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://w3id.org/lod-am/id/drawing_number> ] ;
     rr:predicateObjectMap [ rr:predicate crm:P190_has_symbolic_content ;
         rr:objectMap [ rr:column "drawing" ] ] .
+
+# What the publication calls the object (CONVENTIONS "Converted finds", planning#108); not its type
+map:FindNameAsReported a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT name_iri, as_reported FROM lodam_rdf.find WHERE name_iri IS NOT NULL" ] ;
+    rr:subjectMap [ rr:column "name_iri" ; rr:class crm:E41_Appellation ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:object <https://w3id.org/lod-am/id/object_name_as_reported> ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P190_has_symbolic_content ;
+        rr:objectMap [ rr:column "as_reported" ] ] .
 
 # --- Labs, object parts --------------------------------------------------------------------
 map:Lab a rr:TriplesMap ;
