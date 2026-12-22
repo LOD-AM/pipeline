@@ -213,15 +213,17 @@ same("finds in a feature (AP21i)", {(URIRef(f"{BASE}find/{u}"), URIRef(f"{BASE}f
 same("finds at the site's place (P53)", {(URIRef(f"{BASE}find/{u}"), URIRef(f"{BASE}site/{s}/location")) for u, s in
      sql("SELECT x.id_uuid, s.id_uuid FROM cau.find x JOIN cau.site s USING (site_id) WHERE x.feature_id IS NULL")},
      {(a, b) for a, b in g.subject_objects(CRM.P53_has_former_or_current_location) if a in finds})
-OLD, DRAW = URIRef(BASE + "old_identifier"), URIRef(BASE + "drawing_number")
-for u, old, drawing, note in [r + [""] * (4 - len(r)) for r in sql(
+OLD, DRAW, NAME = URIRef(BASE + "old_identifier"), URIRef(BASE + "drawing_number"), URIRef(BASE + "object_name_as_reported")
+for u, old, drawing, name, note in [r + [""] * (5 - len(r)) for r in sql(
         # reported numbers only; "-" = the publication gives none (owner, planning#27 round 4)
         "SELECT x.id_uuid, coalesce(nullif(nullif(btrim(x.find_no_reported), ''), '-'), ''), "
         "CASE WHEN nullif(btrim(x.drawing_no_reported), '') <> coalesce(nullif(btrim(x.find_no_reported), ''), '') THEN btrim(x.drawing_no_reported) ELSE '' END, "
+        # the object name as reported (planning#108); a database from before the column has none
+        "coalesce(nullif(btrim(to_jsonb(x) ->> 'type_as_reported'), '-'), ''), "
         "coalesce(nullif(btrim(x.remarks), ''), '') FROM cau.find x")]:
     f = URIRef(f"{BASE}find/{u}")
     ids = {(g.value(i, CRM.P2_has_type), str(g.value(i, CRM.P190_has_symbolic_content))) for i in g.objects(f, CRM.P1_is_identified_by)}
-    exp = ({(OLD, old)} if old else set()) | ({(DRAW, drawing)} if drawing else set())
+    exp = ({(OLD, old)} if old else set()) | ({(DRAW, drawing)} if drawing else set()) | ({(NAME, name)} if name else set())
     if ids != exp:
         errors.append(f"{f}: identifiers {ids}, source {exp}")
     notes = [str(n) for n in g.objects(f, CRM.P3_has_note)]

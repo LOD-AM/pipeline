@@ -101,6 +101,9 @@ the graph: say which triples change and why in the PR.
   Ontop does not emit a blank node's own triples); any other marker → no measurement; an empty cell without a marker
   stays `:not_detected`. The views need the table: merge only once change set 18 is in the live database. Fixture
   rebuilt (table only, no rows; graph unchanged).
+- Object name as reported (planning#108, 2026-12-22): ingest's `find.type_as_reported` (change sets 2026-12-22_28, _29) →
+  `E41_Appellation` at `<find>/object_name_as_reported` (knowledge-graph 91ebbb4; `KG_COMMIT` moves with it). The view reads
+  the column through `to_jsonb`, so it also runs before the column exists: the merge order doesn't matter.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
