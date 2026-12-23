@@ -148,7 +148,7 @@ map:PeriodPeriodO a rr:TriplesMap ;
 
 # The culture consists of its phases (both directions stated: no inference)
 map:CulturePhases a rr:TriplesMap ;
-    rr:logicalTable [ rr:sqlQuery "SELECT culture_iri, period_iri FROM lodam_rdf.period" ] ;
+    rr:logicalTable [ rr:sqlQuery "SELECT culture_iri, period_iri FROM lodam_rdf.period WHERE culture_iri IS NOT NULL" ] ;
     rr:subjectMap [ rr:column "culture_iri" ] ;
     rr:predicateObjectMap [ rr:predicate crm:P9_consists_of ;
         rr:objectMap [ rr:column "period_iri" ; rr:termType rr:IRI ] ] .

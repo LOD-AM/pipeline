@@ -172,7 +172,7 @@ for kind, q in (("feature", "SELECT f.id_uuid, z.id_uuid FROM cau.feature f JOIN
         exp_dating.add((URIRef(f"{BASE}{kind}/{u}"), URIRef(f"{BASE}period/{z}")))
 same("dating (P8i_witnessed → phase)", exp_dating, set(g.subject_objects(CRM.P8i_witnessed)))
 phases = {(URIRef(f"{BASE}period/{z}"), URIRef(f"{BASE}culture/{c}")) for z, c in
-          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id) WHERE z.min IS NOT NULL")}
+          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id) WHERE z.min IS NOT NULL AND c.culture_id <> 0")}
 same("phase → culture (P9i)", phases, set(g.subject_objects(CRM.P9i_forms_part_of)) - {
      (a, b) for a, b in g.subject_objects(CRM.P9i_forms_part_of) if "/period/" not in str(a)})
 same("culture → phase (P9)", {(c, z) for z, c in phases}, set(g.subject_objects(CRM.P9_consists_of)))
