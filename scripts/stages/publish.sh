@@ -13,8 +13,15 @@ OUTDIR="$BUILD/published"
 mkdir -p "$OUTDIR"; rm -f "$OUTDIR"/*.ttl "$OUTDIR"/*.shacl "$BUILD/published.json"
 
 from=database
+has_data="(EXISTS (SELECT 1 FROM cau.chemical_analysis a WHERE a.literature_id = literature.literature_id)
+  OR EXISTS (SELECT 1 FROM cau.lead_isotope_analysis a WHERE a.literature_id = literature.literature_id))"
 keys=$($PSQL -d $DB -At -c "SELECT zotero_key FROM cau.literature
-  WHERE released_on IS NOT NULL AND released_on <= current_date ORDER BY 1")
+  WHERE released_on IS NOT NULL AND released_on <= current_date AND $has_data ORDER BY 1")
+# Released, but only cited (e.g. the source of a chronology system): its record is in the files that cite it,
+# there is no file of its own. If the database has analyses and the graph none, the export below still fails.
+cited=$($PSQL -d $DB -At -c "SELECT zotero_key FROM cau.literature
+  WHERE released_on IS NOT NULL AND released_on <= current_date AND NOT $has_data ORDER BY 1")
+[ -z "$cited" ] || echo "publish: $(wc -w <<< "$cited") released publication(s) without analyses, no file:" $cited
 [ -n "$keys" ] || { echo "FAIL: no publication is released ($from); nothing to publish" >&2; exit 1; }
 
 for key in $keys; do

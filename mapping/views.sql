@@ -100,14 +100,15 @@ WHERE clean(s.site_latin) IS NOT NULL AND z.min IS NOT NULL;
 -- Phases (period), cultures, chronology systems (chronology_system): local E4_Period until PeriodO (ingest#7, ingest#17) --
 -- A culture consists of its phases; a phase is in its chronology system (one PeriodO collection
 -- per source). Phase, culture and system 0 stand for "unknown" (ingest change set 2026-12-22_88): no years, and not
--- published: a context without a known phase has no crm:P8i_witnessed (CONVENTIONS "Dating"). period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
+-- published: a context without a known phase has no crm:P8i_witnessed (CONVENTIONS "Dating"). A phase with years but
+-- without a known culture (culture 0) is published without crm:P9i_forms_part_of. period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
 CREATE VIEW period AS
 SELECT iri('period', z.id_uuid) AS period_iri,
        iri('period', z.id_uuid) || '/time_span' AS time_span_iri,
        clean(z.period_en) AS label_en, clean(z.period_de) AS label_de,
        '-' || trim_scale(z.min)::text AS begin_year,
        '-' || trim_scale(z.max)::text   AS end_year,
-       iri('culture', c.id_uuid) AS culture_iri,
+       CASE WHEN c.culture_id <> 0 THEN iri('culture', c.id_uuid) END AS culture_iri,   -- dated phase, no known culture: none
        iri('chronology', t.id_uuid) AS chronology_iri,
        clean(z.remarks) AS note             -- public remark on the phase (ingest round 31; planning#74)
 FROM cau.period z
