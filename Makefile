@@ -75,6 +75,7 @@ test-pipeline:       ## package/publish rules: a failed check never replaces a r
 	bash scripts/stages/test_pipeline.sh
 	bash scripts/test_compare_graphs.sh
 	bash scripts/test_export_publication.sh
+	$(PY) scripts/test_literature.py
 
 test-fixture:        ## a whole release on the public fixture tests/fixture/ (no private data; CI, in the image)
 	bash scripts/test_fixture.sh
