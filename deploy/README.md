@@ -16,7 +16,7 @@
 3. **`fetch snapshot changed`:** Zotero, a snapshot of the live database (read-only role, the `PG*`
    lines of `.env`, and nothing else from `.env`), then the decision: has anything changed since the
    live release? It compares the snapshot, the pipeline commit, the knowledge-graph commit and the
-   Zotero version.
+   Zotero version. A scheduled release date (`literature.released_on`) that has come since then counts as a change.
 4. **`release`**, only if something changed: with `RELEASE_STRICT=1` and `--network none`, so the
    conversion provably runs offline.
 5. **Hand over:** copy `out/release/` to `LODAM_PUBLISH_DIR` (optional; world-readable, released data

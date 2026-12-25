@@ -39,7 +39,7 @@ on one core) and about 12 minutes on a faster machine.
 
 **Which publications are released** is decided in the database: `cau.literature.released_on`
 (a date; planning#27 round 3): set and not in the future = released, a future date schedules the
-release (currently `hauptmann2002chemical`, released on 2026-11-17). The history is in ingest
+release: the first nightly run on or after that date makes it, also if nothing else changed. The history is in ingest
 `docs/decisions.md`.
 A released publication without analyses (only cited, e.g. as the source of a chronology) gets no file of its own; the
 run lists it. If the database has analyses for it and the graph has none, the run fails.
