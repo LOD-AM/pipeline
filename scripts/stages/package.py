@@ -38,6 +38,7 @@ import resource
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -75,8 +76,18 @@ def graph_digest(ttl):
     g = Graph().parse(ttl, format="turtle")
     if any(isinstance(t, BNode) for triple in g for t in triple):
         g = to_canonical_graph(g)                         # slow; the converter emits no blank nodes today
-    lines = sorted(l for l in g.serialize(format="nt").splitlines() if l.strip())
-    return len(g), hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
+    triples = len(g)
+    # Through a file, and the graph (~1.8 GB per million triples) is gone before the lines are sorted: together they
+    # were the highest peak of a run. Bytes sort like the text (UTF-8 keeps the order of the characters).
+    with tempfile.TemporaryFile(dir=Path(ttl).parent) as nt:
+        g.serialize(destination=nt, format="nt", encoding="utf-8")
+        del g
+        nt.seek(0)
+        lines = sorted(l.encode() for row in nt for l in row.decode().splitlines() if l.strip())
+    h = hashlib.sha256()
+    for l in lines or [b""]:
+        h.update(l + b"\n")
+    return triples, h.hexdigest()
 
 
 def fail(msg):
