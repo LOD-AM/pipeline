@@ -39,7 +39,7 @@ has at least **3 GB RAM + 3 GB swap** (README "Memory").
 ```bash
 cd ~/pipeline && git pull
 sudo deploy/install.sh                       # writes and enables lodam-pipeline.service + .timer
-sudo systemctl start --no-block lodam-pipeline   # optional: run once now (about 40 minutes)
+sudo systemctl start --no-block lodam-pipeline   # optional: run once now (about an hour)
 sudo journalctl -u lodam-pipeline -f         # follow the log (or join the systemd-journal group)
 ```
 `install.sh` writes the units with this checkout's path and changes nothing else. Run it again

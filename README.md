@@ -34,8 +34,8 @@ the owner's data decisions and correction rounds in the private LOD-AM/ingest.
 
 `make release` = materialize → enrich → check → publish → package; it runs offline. A failed stage
 or check leaves `out/release/` and `out/internal/` as they were, and an empty result is never
-packaged. A full run on ~330,000 triples takes about 40 minutes on the data LXC (2 cores; SHACL alone ~32 min,
-on one core) and about 12 minutes on a faster machine.
+packaged. A full run on about 1 million triples takes
+about 56 minutes on the data LXC (2026-12-27), 44 of them for the single publications (`publish`).
 
 **Which publications are released** is decided in the database: `cau.literature.released_on`
 (a date; planning#27 round 3): set and not in the future = released, a future date schedules the
@@ -88,14 +88,14 @@ per changed database; delete old snapshots by hand when they are no longer neede
 Handing the release to the triplestore: planning#7.
 
 ## Memory
-The checks hold the whole graph in memory (rdflib). Measured with about 1 million triples (2026-12-26, not on
-the LXC): the term check peaks at **~2.2 GB**, export and `test_materialize` at ~1.8 GB, SHACL (Jena) at ~0.8 GB,
-Ontop at ~0.6 GB; the throwaway Postgres takes ~0.2 GB (measured with a third of the data). The data LXC has
-**3 GB RAM + 3 GB swap** (2026-12-27), with the live Postgres on it; too little shows as `Killed` and exit code 137.
-Rule of thumb: ~2.2 GB of term check peak per million triples, growing with the database, not with the number
-of released publications. The LXC should get more RAM (6 GB) when that peak comes near 3 GB: swap keeps a run
-alive, but makes it slow. SHACL has its own limit, 1 GB of Java heap (`LODAM_SHACL_HEAP`); reaching it shows as
-`OutOfMemoryError`, whatever the RAM. Every release records the peak per
+The checks hold the whole graph in memory (rdflib). Measured on the data LXC with about 1 million triples
+(2026-12-25 to 27): the term check peaks at **~2.2 GB**, the export at ~1.8 GB, SHACL (Jena) at 0.7–0.9 GB; elsewhere
+`test_materialize` at ~1.8 GB and Ontop at ~0.6 GB. The LXC has **3 GB RAM + 3 GB swap** (2026-12-27), with the
+live Postgres on it; too little shows as `Killed` and exit code 137. Rule of thumb: ~2.2 GB of term check peak per
+million triples, growing with the database, not with the number of released publications. Swap makes a run slower,
+which is fine (owner, 2026-12-27) as long as it stays within `TimeoutStartSec` of `lodam-pipeline.service`; more
+RAM is needed when runs get killed or come near that limit. SHACL's own limit, 1 GB of Java heap
+(`LODAM_SHACL_HEAP`), is far away: the same graph also passes with 300 MB. Every release records the peak per
 step in `out/internal/manifest.json` (`resources`), so the trend is visible run by run.
 
 ## Elsewhere (owner's machine, with a dump file)
