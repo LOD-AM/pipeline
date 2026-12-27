@@ -111,6 +111,10 @@ the graph: say which triples change and why in the PR.
   accept the triples, the shapes for English titles come with the next bump.
 - `KG_COMMIT` → knowledge-graph `a6e0eec` (2026-12-27): the term check needs less memory (knowledge-graph#61); new shapes: one
   English title per publication, `fabio:Preprint`, a phase in at most one culture (as before, new wording). The graph is unchanged.
+- Surface and corrosion measurements (planning#128, 2026-12-27): ingest's `chemical_analysis.measured_material` (metal,
+  surface, corrosion) → the sample's `crm:P2_has_type` `:measured_surface` / `:measured_corrosion`, nothing for metal
+  (knowledge-graph 4c40eea; `KG_COMMIT` moves with it). The view reads the column through `to_jsonb`, so it also runs
+  before the column exists: the merge order with ingest doesn't matter.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.

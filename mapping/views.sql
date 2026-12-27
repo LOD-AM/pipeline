@@ -233,6 +233,8 @@ WHERE p.code IS DISTINCT FROM 'whole_object';
 -- for "-" (the publication gives none) no identifier and labels without a number. The internal
 -- chemical_analysis_id / lead_isotope_analysis_id are never published (owner, planning#27 round 4).
 -- Remarks are a public note on the analysis (owner, 2026-11-22; planning#27).
+-- measured_iri: what a chemical analysis measured instead of the metal (planning#128), a type of the sample; none for metal.
+-- Read through to_jsonb, so the view also builds on a database from before the column.
 CREATE VIEW analysis AS
 SELECT iri('analysis', a.id_uuid) AS analysis_iri,
        iri('analysis', a.id_uuid) || '/sampling' AS sampling_iri,
@@ -249,11 +251,12 @@ SELECT iri('analysis', a.id_uuid) AS analysis_iri,
            || coalesce(' (' || r.no || ')', '') AS sample_label_de,
        CASE WHEN l.id_uuid IS NOT NULL THEN iri('lab', l.id_uuid) END AS lab_iri,
        clean(a.remarks) AS note,
+       'https://w3id.org/lod-am/id/measured_' || nullif(a.measured, 'metal') AS measured_iri,
        pub.publication_iri
 FROM (SELECT 'ca' AS kind, site_id, find_id, part_id, lab_id, analysis_no_reported AS ref, literature_id, id_uuid,
-             analysis_method_id, remarks FROM cau.chemical_analysis
+             analysis_method_id, remarks, to_jsonb(c) ->> 'measured_material' AS measured FROM cau.chemical_analysis c
       UNION ALL SELECT 'pb', site_id, find_id, part_id, lab_id, analysis_no_reported, literature_id, id_uuid,
-             analysis_method_id, remarks FROM cau.lead_isotope_analysis) a
+             analysis_method_id, remarks, NULL FROM cau.lead_isotope_analysis) a
 CROSS JOIN LATERAL (SELECT reported(a.ref) AS no) r
 JOIN cau.analysis_method am USING (analysis_method_id)
 LEFT JOIN cau.literature lit ON lit.literature_id = a.literature_id
