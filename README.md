@@ -93,7 +93,7 @@ The checks hold the whole graph in memory (rdflib). Measured on the data LXC wit
 `test_materialize` at ~1.8 GB and Ontop at ~0.6 GB. The LXC has **3 GB RAM + 3 GB swap** (2026-12-27), with the
 live Postgres on it; too little shows as `Killed` and exit code 137. Rule of thumb: ~2.2 GB of term check peak per
 million triples, growing with the database, not with the number of released publications. Swap makes a run slower,
-which is fine (owner, 2026-12-27) as long as it stays within `TimeoutStartSec` of `lodam-pipeline.service`; more
+which is fine (owner, 2026-12-27) as long as it stays within the 8 hours of `lodam-pipeline.service` (`TimeoutStartSec`); more
 RAM is needed when runs get killed or come near that limit. SHACL's own limit, 1 GB of Java heap
 (`LODAM_SHACL_HEAP`), is far away: the same graph also passes with 300 MB. Every release records the peak per
 step in `out/internal/manifest.json` (`resources`), so the trend is visible run by run.

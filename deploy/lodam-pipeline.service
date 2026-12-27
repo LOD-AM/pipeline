@@ -12,8 +12,9 @@ OnFailure=lodam-alert@%n.service
 [Service]
 Type=oneshot
 ExecStart=@DIR@/deploy/run.sh
-# A run takes ~40 minutes on the data LXC today (SHACL ~32 min); room to grow (README "Memory")
-TimeoutStartSec=3h
+# A run takes ~56 minutes on the data LXC (2026-12-27). Long runs are fine (owner), and swap can make them much
+# slower as the data grows (README "Memory"); the limit only ends a run that hangs
+TimeoutStartSec=8h
 # Leave the CPU and disk to interactive work (pgAdmin, Postgres) while it runs
 Nice=10
 IOSchedulingClass=idle
