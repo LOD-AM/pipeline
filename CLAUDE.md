@@ -81,7 +81,7 @@ the graph: say which triples change and why in the PR.
 - SHACL with Jena 5.6.0 (`scripts/shacl.py`, jars from `shacl/pom.xml`; planning review 2026-11-25, section 6) instead of
   pySHACL, which took 34 of the 38 minutes of a run on the LXC and 1.3 GB: locally 13 s and 0.53 GB on the full graph (Java 17),
   the same results (graph `9dce1017…`, 0 violations, 2,097 warnings). `make test-fixture` check 4 compares both.
-  Peak memory of a run is now `check_terms` (~0.8 GB then, ~2.2 GB at 1 million triples, 2026-12-26). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
+  Peak memory of a run is now `check_terms` (~0.8 GB then, ~2.2 GB at 1 million triples, 2026-12-26; ~1.9 GB since `KG_COMMIT` `a6e0eec`). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
 
 - Base IRI on w3id.org (planning#53, 2026-11-30): views, mapping and scripts mint `https://w3id.org/lod-am/id/`;
   every IRI changes, so the full graph's `canonical_sha256` changes on purpose (fixture: `32c70279…`, released file
@@ -109,6 +109,8 @@ the graph: say which triples change and why in the PR.
   stay out until the owner has checked them. The log counts those and names lines it does not understand. The full graph's
   `canonical_sha256` changes on purpose (only these triples; the fixture is unchanged). `KG_COMMIT` stays: the pinned shapes
   accept the triples, the shapes for English titles come with the next bump.
+- `KG_COMMIT` → knowledge-graph `a6e0eec` (2026-12-27): the term check needs less memory (knowledge-graph#61); new shapes: one
+  English title per publication, `fabio:Preprint`, a phase in at most one culture (as before, new wording). The graph is unchanged.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
