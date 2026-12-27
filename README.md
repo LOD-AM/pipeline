@@ -88,11 +88,14 @@ per changed database; delete old snapshots by hand when they are no longer neede
 Handing the release to the triplestore: planning#7.
 
 ## Memory
-The checks hold the whole graph in memory (rdflib). Measured with 331,903 triples: SHACL peaks at
-**~1.3 GB** (9 min), the term check, export and package at 0.6–0.8 GB, the throwaway Postgres ~0.2 GB.
-The data LXC needs **3 GB RAM + 1 GB swap** today (with the live Postgres); too little shows as
-`Killed` and exit code 137. Rule of thumb: ~4 GB of SHACL peak per million triples, growing with
-the database, not with the number of released publications. Every release records the peak per
+The checks hold the whole graph in memory (rdflib). Measured with about 1 million triples (2026-12-26, not on
+the LXC): the term check peaks at **~2.2 GB**, export and `test_materialize` at ~1.8 GB, SHACL (Jena) at ~0.8 GB,
+Ontop at ~0.6 GB; the throwaway Postgres takes ~0.2 GB (measured with a third of the data). The data LXC has
+**3 GB RAM + 3 GB swap** (2026-12-27), with the live Postgres on it; too little shows as `Killed` and exit code 137.
+Rule of thumb: ~2.2 GB of term check peak per million triples, growing with the database, not with the number
+of released publications. The LXC should get more RAM (6 GB) when that peak comes near 3 GB: swap keeps a run
+alive, but makes it slow. SHACL has its own limit, 1 GB of Java heap (`LODAM_SHACL_HEAP`); reaching it shows as
+`OutOfMemoryError`, whatever the RAM. Every release records the peak per
 step in `out/internal/manifest.json` (`resources`), so the trend is visible run by run.
 
 ## Elsewhere (owner's machine, with a dump file)

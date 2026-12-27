@@ -35,7 +35,7 @@ ever replaced by a fully checked release. If nothing changed, the run ends after
 
 ## Install
 Prerequisites: the first run by hand has worked (README "On the data LXC"), and the data LXC
-has at least **3 GB RAM + 1 GB swap** (README "Memory").
+has at least **3 GB RAM + 3 GB swap** (README "Memory").
 ```bash
 cd ~/pipeline && git pull
 sudo deploy/install.sh                       # writes and enables lodam-pipeline.service + .timer

@@ -54,7 +54,7 @@ the graph: say which triples change and why in the PR.
   `snapshot` and `publish` stages, release = released publications only, `out/internal/`.
 - Data LXC (owner, 2026-11-22): read-only role, Docker, first complete run by hand: full graph
   `canonical_sha256` `b82fc318…`, 331,903 triples, identical to the ingest dump's graph. The first attempt was
-  killed for lack of memory (exit 137 in the term check at 1 GB); the LXC now has 3 GB RAM + 1 GB swap. Scheduled run: `deploy/` (planning#6), installed by the owner with `deploy/install.sh`.
+  killed for lack of memory (exit 137 in the term check at 1 GB); the LXC got 3 GB RAM + 1 GB swap (3 GB swap since 2026-12-27; README "Memory"). Scheduled run: `deploy/` (planning#6), installed by the owner with `deploy/install.sh`.
 - Chain live since 2026-11-22 (planning#3): nightly run 03:17 → `deploy/run.sh` copies each release to
   `LODAM_PUBLISH_DIR` (/srv/lodam/release, world-readable) → webhook POST /lodam-release (bearer token,
   `{"manifest_sha256"}`) → the triplestore pulls with rsync over SSH (`rrsync -ro`, LOD-AM/triplestore
@@ -81,7 +81,7 @@ the graph: say which triples change and why in the PR.
 - SHACL with Jena 5.6.0 (`scripts/shacl.py`, jars from `shacl/pom.xml`; planning review 2026-11-25, section 6) instead of
   pySHACL, which took 34 of the 38 minutes of a run on the LXC and 1.3 GB: locally 13 s and 0.53 GB on the full graph (Java 17),
   the same results (graph `9dce1017…`, 0 violations, 2,097 warnings). `make test-fixture` check 4 compares both.
-  Peak memory of a run is now `check_terms` (~0.8 GB). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
+  Peak memory of a run is now `check_terms` (~0.8 GB then, ~2.2 GB at 1 million triples, 2026-12-26). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
 
 - Base IRI on w3id.org (planning#53, 2026-11-30): views, mapping and scripts mint `https://w3id.org/lod-am/id/`;
   every IRI changes, so the full graph's `canonical_sha256` changes on purpose (fixture: `32c70279…`, released file
