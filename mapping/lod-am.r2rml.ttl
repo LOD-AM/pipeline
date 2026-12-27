@@ -298,6 +298,12 @@ map:Sample a rr:TriplesMap ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:column "sample_label_en" ; rr:language "en" ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:column "sample_label_de" ; rr:language "de" ] ] .
 
+# Surface or corrosion instead of metal (planning#128): :measured_surface / :measured_corrosion
+map:SampleMeasuredMaterial a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT sample_iri, measured_iri FROM lodam_rdf.analysis WHERE measured_iri IS NOT NULL" ] ;
+    rr:subjectMap [ rr:column "sample_iri" ] ;
+    rr:predicateObjectMap [ rr:predicate crm:P2_has_type ; rr:objectMap [ rr:column "measured_iri" ; rr:termType rr:IRI ] ] .
+
 map:Analysis a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT * FROM lodam_rdf.analysis" ] ;
     rr:subjectMap [ rr:column "analysis_iri" ; rr:class crm:E7_Activity ] ;

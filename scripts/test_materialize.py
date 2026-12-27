@@ -249,6 +249,10 @@ same("analysis identifiers (dcterms:identifier = analysis_no_reported, none for 
      "UNION ALL SELECT id_uuid, btrim(analysis_no_reported) FROM cau.lead_isotope_analysis WHERE nullif(nullif(btrim(analysis_no_reported), ''), '-') IS NOT NULL")},
      {(a, n) for a, n in g.subject_objects(DCT.identifier) if str(a).startswith(BASE + "analysis/")})
 same("samples (S13), one per analysis", {URIRef(f"{a}/sample") for a in analyses}, set(g.subjects(RDF.type, CRMS.S13_Sample)))
+# surface or corrosion instead of metal (planning#128); a database from before the column has neither
+same("samples of a surface or of corrosion (P2)", {(URIRef(f"{BASE}analysis/{u}/sample"), URIRef(f"{BASE}measured_{m}")) for u, m in sql(
+     "SELECT id_uuid, to_jsonb(c) ->> 'measured_material' FROM cau.chemical_analysis c WHERE to_jsonb(c) ->> 'measured_material' <> 'metal'")},
+     {(s, t) for s, t in g.subject_objects(CRM.P2_has_type) if str(s).endswith("/sample")})
 same("analysis → sample (has input)", {(a, URIRef(f"{a}/sample")) for a in analyses}, set(g.subject_objects(AFX.AFX_0000399)))
 same("analysis → lab", {(URIRef(f"{BASE}analysis/{a}"), URIRef(f"{BASE}lab/{l}")) for a, l in sql(
      "SELECT a.id_uuid, l.id_uuid FROM (SELECT id_uuid, lab_id FROM cau.chemical_analysis UNION ALL SELECT id_uuid, lab_id FROM cau.lead_isotope_analysis) a "
