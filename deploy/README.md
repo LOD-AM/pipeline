@@ -35,11 +35,11 @@ ever replaced by a fully checked release. If nothing changed, the run ends after
 
 ## Install
 Prerequisites: the first run by hand has worked (README "On the data LXC"), and the data LXC
-has at least **3 GB RAM + 1 GB swap** (README "Memory").
+has at least **3 GB RAM + 3 GB swap** (README "Memory").
 ```bash
 cd ~/pipeline && git pull
 sudo deploy/install.sh                       # writes and enables lodam-pipeline.service + .timer
-sudo systemctl start --no-block lodam-pipeline   # optional: run once now (about 40 minutes)
+sudo systemctl start --no-block lodam-pipeline   # optional: run once now (about an hour)
 sudo journalctl -u lodam-pipeline -f         # follow the log (or join the systemd-journal group)
 ```
 `install.sh` writes the units with this checkout's path and changes nothing else. Run it again
@@ -54,6 +54,7 @@ after a change in `deploy/`. Undo: `sudo deploy/install.sh --remove`.
 | Log of the last run | `sudo journalctl -u lodam-pipeline -e` (lines start with `pipeline-run:`, peak memory per step with `resources:`) |
 | Did the last run fail? | `systemctl status lodam-pipeline` (a failed run is also mailed: [Alerts](#alerts-planning34)) |
 | Stop a run | `sudo systemctl stop lodam-pipeline` (`restart` also stops the running one; the live release stays) |
+| Longest run | `TimeoutStartSec` in `lodam-pipeline.service` (8 hours; then the run is stopped and mails the owner); then `sudo deploy/install.sh` again |
 | Time | `OnCalendar` in `lodam-pipeline.timer` (default 03:17 ± 15 min); then `sudo deploy/install.sh` again |
 
 **Memory:** every release records the peak memory and duration of each step in
