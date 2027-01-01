@@ -14,11 +14,12 @@
 # Ontop CLI + PostgreSQL JDBC driver, at the versions in mapping/pom.xml, and Apache Jena's
 # command-line tools (SHACL validation) at the version in shacl/pom.xml, in separate directories
 FROM maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 AS ontop
+COPY docker/fetch_jars.sh /build/fetch_jars.sh
 COPY mapping/pom.xml /build/pom.xml
-RUN mvn -q -f /build/pom.xml dependency:copy-dependencies -DoutputDirectory=/opt/ontop/lib \
+RUN bash /build/fetch_jars.sh /build/pom.xml /opt/ontop/lib \
  && ls /opt/ontop/lib/ontop-cli-*.jar /opt/ontop/lib/postgresql-*.jar
 COPY shacl/pom.xml /build/shacl/pom.xml
-RUN mvn -q -f /build/shacl/pom.xml dependency:copy-dependencies -DoutputDirectory=/opt/jena/lib \
+RUN bash /build/fetch_jars.sh /build/shacl/pom.xml /opt/jena/lib \
  && ls /opt/jena/lib/jena-shacl-*.jar /opt/jena/lib/slf4j-nop-*.jar
 
 # Java runtime for Ontop and Jena
