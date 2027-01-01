@@ -70,7 +70,7 @@ services:
   # Updates the tags above within their line (16.x / PostGIS 3.6.x, pgAdmin 9.x) once a day at
   # 12:00, not at night: the pipeline runs at 03:17 and the backup at 02:30.
   watchtower:
-    image: nickfedor/watchtower:1.24.2
+    image: nickfedor/watchtower:1.27.0
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
