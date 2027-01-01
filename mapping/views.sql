@@ -80,7 +80,7 @@ SELECT iri('feature', f.id_uuid) AS feature_iri,
        CASE WHEN p.id_uuid IS NOT NULL THEN iri('feature', p.id_uuid) END AS parent_iri,
        EXISTS (SELECT 1 FROM cau.find x WHERE x.site_id = f.site_id AND x.feature_id = f.feature_id) AS has_finds,
        clean(f.remarks)          AS note,
-       CASE WHEN z.id_uuid IS NOT NULL THEN iri('period', z.id_uuid) END AS period_iri
+       CASE WHEN z.min IS NOT NULL THEN iri('period', z.id_uuid) END AS period_iri   -- none for "unknown period"
 FROM cau.feature f
 JOIN cau.site s USING (site_id)
 JOIN cau.context_type i ON i.context_type_id = f.context_type_id
@@ -95,20 +95,34 @@ SELECT iri('site', s.id_uuid) AS site_iri,
 FROM cau.site_period sp
 JOIN cau.site s USING (site_id)
 JOIN cau.period z USING (period_id)
-WHERE clean(s.site_latin) IS NOT NULL;
+WHERE clean(s.site_latin) IS NOT NULL AND z.min IS NOT NULL;
 
 -- Phases (period), cultures, chronology systems (chronology_system): local E4_Period until PeriodO (ingest#7, ingest#17) --
 -- A culture consists of its phases; a phase is in its chronology system (one PeriodO collection
--- per source). period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
+-- per source). Phase, culture and system 0 stand for "unknown" (ingest change set 2026-12-22_88): no years, and not
+-- published: a context without a known phase has no crm:P8i_witnessed (CONVENTIONS "Dating"). A phase with years but
+-- without a known culture (culture 0) is published without crm:P9i_forms_part_of. period.min / period.max are conventional years BC (min >= max): begin "-<min>", end "-<max>".
 CREATE VIEW period AS
 SELECT iri('period', z.id_uuid) AS period_iri,
        iri('period', z.id_uuid) || '/time_span' AS time_span_iri,
        clean(z.period_en) AS label_en, clean(z.period_de) AS label_de,
        '-' || trim_scale(z.min)::text AS begin_year,
        '-' || trim_scale(z.max)::text   AS end_year,
-       iri('culture', c.id_uuid) AS culture_iri,
-       iri('chronology', t.id_uuid) AS chronology_iri
+       CASE WHEN c.culture_id <> 0 THEN iri('culture', c.id_uuid) END AS culture_iri,   -- dated phase, no known culture: none
+       iri('chronology', t.id_uuid) AS chronology_iri,
+       clean(z.remarks) AS note             -- public remark on the phase (ingest round 31; planning#74)
 FROM cau.period z
+JOIN cau.culture c ON c.culture_id = z.culture_id
+JOIN cau.chronology_system t ON t.chronology_system_id = z.chronology_system_id
+WHERE z.min IS NOT NULL AND z.max IS NOT NULL;
+
+-- The PeriodO periods a phase is or is dated by (ingest round 30, `period.periodo_id`): skos:closeMatch to each ARK
+-- (knowledge-graph CONVENTIONS "Local periods"; owner, 2026-12-19, planning#74). Only phases the view `period` emits.
+CREATE VIEW period_periodo AS
+SELECT iri('period', z.id_uuid) AS period_iri,
+       'http://n2t.net/ark:/99152/' || p.id AS periodo_iri
+FROM cau.period z
+CROSS JOIN LATERAL unnest(z.periodo_id) AS p(id)
 JOIN cau.culture c ON c.culture_id = z.culture_id
 JOIN cau.chronology_system t ON t.chronology_system_id = z.chronology_system_id
 WHERE z.min IS NOT NULL AND z.max IS NOT NULL;
@@ -116,7 +130,8 @@ WHERE z.min IS NOT NULL AND z.max IS NOT NULL;
 CREATE VIEW culture AS
 SELECT iri('culture', c.id_uuid) AS culture_iri,
        clean(c.culture_en) AS label_en, clean(c.culture_de) AS label_de
-FROM cau.culture c;
+FROM cau.culture c
+WHERE c.culture_id <> 0;
 
 -- A chronology system names the publication it comes from (dcterms:source; owner 2026-11-19,
 -- knowledge-graph CONVENTIONS "Local periods": as a PeriodO collection's source).
@@ -126,7 +141,8 @@ SELECT iri('chronology', t.id_uuid) AS chronology_iri,
        pub.publication_iri
 FROM cau.chronology_system t
 LEFT JOIN cau.literature lit ON lit.literature_id = t.literature_id
-LEFT JOIN lodam_lit.publication pub ON pub.zotero_key = lit.zotero_key;
+LEFT JOIN lodam_lit.publication pub ON pub.zotero_key = lit.zotero_key
+WHERE t.chronology_system_id <> 0;
 
 -- Typology (ingest#10): classes (find_class), groups (type_group), types; local SKOS concepts ---
 -- skos:broader: type -> group or class; group -> broader group or class; classes are top concepts.
@@ -155,6 +171,9 @@ JOIN cau.find_class fc ON fc.find_class_id = t.find_class_id;
 -- (find_no_reported "-"; owner, planning#27 round 4). find_no_reported is the identifier the source records (ingest#34);
 -- find_id is internal and never published. drawing_no_reported = drawing number in the publication, dropped
 -- when it repeats find_no_reported (ingest#13). AAT only via the type's match.
+-- type_as_reported = what the publication calls the object (planning#108), beside the assigned type; "-" = no name
+-- printed, NULL = not recorded yet: both give nothing. Read through to_jsonb, so the view also builds on a database from
+-- before the column (ingest change set 2026-12-22_28).
 -- Context: the feature (AP21i) or, without a feature, the site's place (P53, knowledge-graph#19).
 CREATE VIEW find AS
 SELECT iri('find', x.id_uuid) AS find_iri,
@@ -168,6 +187,8 @@ SELECT iri('find', x.id_uuid) AS find_iri,
        n.old,
        CASE WHEN n.drawing IS NOT NULL THEN iri('find', x.id_uuid) || '/drawing_number' END AS drawing_iri,
        n.drawing,
+       CASE WHEN n.name IS NOT NULL THEN iri('find', x.id_uuid) || '/object_name_as_reported' END AS name_iri,
+       n.name AS as_reported,
        -- material: base metal of the object (find.material_id, its AAT id in cau.material; ingest#13, planning#27)
        CASE WHEN m.aat_id IS NOT NULL THEN 'http://vocab.getty.edu/aat/' || m.aat_id END AS material_iri,
        pub.publication_iri
@@ -179,7 +200,8 @@ JOIN cau.type t USING (type_id)
 LEFT JOIN cau.feature f ON f.site_id = x.site_id AND f.feature_id = x.feature_id
 LEFT JOIN cau.material m ON m.material_id = x.material_id
 CROSS JOIN LATERAL (SELECT reported(x.find_no_reported) AS old,
-       CASE WHEN clean(x.drawing_no_reported) IS DISTINCT FROM clean(x.find_no_reported) THEN clean(x.drawing_no_reported) END AS drawing) n
+       CASE WHEN clean(x.drawing_no_reported) IS DISTINCT FROM clean(x.find_no_reported) THEN clean(x.drawing_no_reported) END AS drawing,
+       reported(to_jsonb(x) ->> 'type_as_reported') AS name) n
 WHERE clean(s.site_latin) IS NOT NULL;
 
 -- Labs (ingest#5) with their ROR id (CONVENTIONS "Analytics": E74_Group, owl:sameAs ROR) ----------------------------
@@ -211,6 +233,8 @@ WHERE p.code IS DISTINCT FROM 'whole_object';
 -- for "-" (the publication gives none) no identifier and labels without a number. The internal
 -- chemical_analysis_id / lead_isotope_analysis_id are never published (owner, planning#27 round 4).
 -- Remarks are a public note on the analysis (owner, 2026-11-22; planning#27).
+-- measured_iri: what a chemical analysis measured instead of the metal (planning#128), a type of the sample; none for metal.
+-- Read through to_jsonb, so the view also builds on a database from before the column.
 CREATE VIEW analysis AS
 SELECT iri('analysis', a.id_uuid) AS analysis_iri,
        iri('analysis', a.id_uuid) || '/sampling' AS sampling_iri,
@@ -227,11 +251,12 @@ SELECT iri('analysis', a.id_uuid) AS analysis_iri,
            || coalesce(' (' || r.no || ')', '') AS sample_label_de,
        CASE WHEN l.id_uuid IS NOT NULL THEN iri('lab', l.id_uuid) END AS lab_iri,
        clean(a.remarks) AS note,
+       'https://w3id.org/lod-am/id/measured_' || nullif(a.measured, 'metal') AS measured_iri,
        pub.publication_iri
 FROM (SELECT 'ca' AS kind, site_id, find_id, part_id, lab_id, analysis_no_reported AS ref, literature_id, id_uuid,
-             analysis_method_id, remarks FROM cau.chemical_analysis
+             analysis_method_id, remarks, to_jsonb(c) ->> 'measured_material' AS measured FROM cau.chemical_analysis c
       UNION ALL SELECT 'pb', site_id, find_id, part_id, lab_id, analysis_no_reported, literature_id, id_uuid,
-             analysis_method_id, remarks FROM cau.lead_isotope_analysis) a
+             analysis_method_id, remarks, NULL FROM cau.lead_isotope_analysis) a
 CROSS JOIN LATERAL (SELECT reported(a.ref) AS no) r
 JOIN cau.analysis_method am USING (analysis_method_id)
 LEFT JOIN cau.literature lit ON lit.literature_id = a.literature_id
@@ -244,13 +269,18 @@ LEFT JOIN cau.lab l USING (lab_id);
 -- Element measurements (ingest#4): values as reported (incl. 0). An element the publication analysed
 -- (cau.analysed_element) with a NULL value = not detected; an element not analysed: nothing (owner,
 -- planning#27 round 3). All Cu of copper-base objects (find material code copper_base) dropped.
+-- A NULL cell with a printed marker (cau.chemical_analysis_marker, planning#97): "<x"/"≤x" (upper_limit) = only the
+-- upper limit (knowledge-graph CONVENTIONS "Analytics": maximum value exclusive / inclusive); any other marker (main
+-- component, traces, ">x") = no measurement at all, neither a value nor "not detected"; the marker stays in the analysis note.
 -- wt % = mass fraction. ChEBI ids from cau.element (knowledge-graph tools/chebi.tsv).
 CREATE VIEW measurement AS
 SELECT iri('analysis', c.id_uuid) AS analysis_iri,
        iri('analysis', c.id_uuid) || '/' || e.element_code AS measurement_iri,
        'http://purl.obolibrary.org/obo/' || e.chebi_id AS element_iri,
        v.v::text AS value,
-       (v.v IS NULL) AS not_detected
+       (v.v IS NULL AND mk.upper_limit IS NULL) AS not_detected,
+       mk.upper_limit::text AS upper_limit,
+       (mk.marker ~ '^\s*≤') AS limit_inclusive
 FROM cau.chemical_analysis c
 JOIN cau.find x ON x.site_id = c.site_id AND x.find_id = c.find_id
 LEFT JOIN cau.material m ON m.material_id = x.material_id
@@ -259,7 +289,10 @@ CROSS JOIN LATERAL (VALUES   -- the element columns (one per element, as entered
     ('fe', c.fe), ('ni', c.ni), ('co', c.co), ('mn', c.mn), ('au', c.au), ('p', c.p), ('te', c.te), ('se', c.se), ('s', c.s)) AS v(el, v)
 JOIN cau.element e ON e.element_code = v.el
 JOIN cau.analysed_element ae ON ae.literature_id = c.literature_id AND ae.element_code = v.el
-WHERE NOT (v.el = 'cu' AND m.code IS NOT DISTINCT FROM 'copper_base');
+LEFT JOIN cau.chemical_analysis_marker mk
+       ON (mk.site_id, mk.chemical_analysis_id, mk.part_id, mk.element_code) = (c.site_id, c.chemical_analysis_id, c.part_id, v.el)
+WHERE NOT (v.el = 'cu' AND m.code IS NOT DISTINCT FROM 'copper_base')
+  AND NOT (mk.element_code IS NOT NULL AND mk.upper_limit IS NULL);
 
 -- Lead isotope ratios (knowledge-graph#14): only ratios reported; nuclides (Wikidata) from cau.isotope_ratio ------
 CREATE VIEW isotope_ratio AS
@@ -284,5 +317,5 @@ SELECT 'site', s.site_id::text, 'no geometry'
 FROM cau.site s
 WHERE clean(s.site_latin) IS NOT NULL AND s.geometry IS NULL
 UNION ALL
-SELECT 'period', z.period_id::text, 'no min/max (no time-span)'
+SELECT 'period', z.period_id::text, 'no min/max: unknown period, not published'
 FROM cau.period z WHERE z.min IS NULL OR z.max IS NULL;

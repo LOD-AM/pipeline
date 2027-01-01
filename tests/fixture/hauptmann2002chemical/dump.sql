@@ -3,8 +3,8 @@
 --
 
 
--- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+-- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -44,6 +44,44 @@ BEGIN
   ELSE                                       -- an element removed from a publication's list while values exist
     IF EXISTS (SELECT 1 FROM cau.chemical_analysis c WHERE c.literature_id = OLD.literature_id AND (to_jsonb(c) ->> OLD.element_code) IS NOT NULL) THEN
       RAISE EXCEPTION 'analysed_element %/%: analyses of this publication report %; remove the values first',
+        OLD.literature_id, OLD.element_code, OLD.element_code;
+    END IF;
+  END IF;
+  RETURN NULL;
+END $$;
+
+
+--
+-- Name: check_chemical_analysis_marker(); Type: FUNCTION; Schema: cau; Owner: -
+--
+
+CREATE FUNCTION cau.check_chemical_analysis_marker() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE bad text;
+BEGIN
+  IF TG_TABLE_NAME = 'chemical_analysis_marker' THEN
+    SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM cau.analysed_element a WHERE a.literature_id = c.literature_id
+                                 AND a.element_code = NEW.element_code) THEN 'its publication did not analyse it'
+                WHEN (to_jsonb(c) ->> NEW.element_code) IS NOT NULL THEN 'the analysis reports a value for it' END
+      INTO bad FROM cau.chemical_analysis c
+     WHERE (c.chemical_analysis_id, c.part_id, c.site_id) = (NEW.chemical_analysis_id, NEW.part_id, NEW.site_id);
+    IF bad IS NOT NULL THEN
+      RAISE EXCEPTION 'chemical_analysis_marker %/%@% %: %; a marker belongs to an empty cell of an analysed element',
+        NEW.chemical_analysis_id, NEW.part_id, NEW.site_id, NEW.element_code, bad;
+    END IF;
+  ELSIF TG_TABLE_NAME = 'chemical_analysis' THEN    -- a value entered in a cell that has a marker
+    SELECT string_agg(m.element_code, ', ') INTO bad FROM cau.chemical_analysis_marker m
+     WHERE (m.chemical_analysis_id, m.part_id, m.site_id) = (NEW.chemical_analysis_id, NEW.part_id, NEW.site_id)
+       AND (to_jsonb(NEW) ->> m.element_code) IS NOT NULL;
+    IF bad IS NOT NULL THEN
+      RAISE EXCEPTION 'chemical_analysis %/%@%: % has a value and a marker (chemical_analysis_marker); keep one',
+        NEW.chemical_analysis_id, NEW.part_id, NEW.site_id, bad;
+    END IF;
+  ELSE                                              -- an element removed from a publication's list while markers exist
+    IF EXISTS (SELECT 1 FROM cau.chemical_analysis_marker m JOIN cau.chemical_analysis c USING (chemical_analysis_id, part_id, site_id)
+               WHERE c.literature_id = OLD.literature_id AND m.element_code = OLD.element_code) THEN
+      RAISE EXCEPTION 'analysed_element %/%: analyses of this publication have markers for %; remove them first',
         OLD.literature_id, OLD.element_code, OLD.element_code;
     END IF;
   END IF;
@@ -240,6 +278,31 @@ CREATE TABLE cau.chemical_analysis (
     analysis_method_id integer DEFAULT 1 NOT NULL,
     CONSTRAINT chemical_analysis_analysis_no_reported_check CHECK (cau.is_reported_no(analysis_no_reported))
 );
+
+
+--
+-- Name: chemical_analysis_marker; Type: TABLE; Schema: cau; Owner: -
+--
+
+CREATE TABLE cau.chemical_analysis_marker (
+    site_id integer NOT NULL,
+    chemical_analysis_id integer NOT NULL,
+    part_id integer NOT NULL,
+    element_code text NOT NULL,
+    marker text NOT NULL,
+    upper_limit numeric,
+    id_uuid uuid DEFAULT gen_random_uuid() NOT NULL,
+    CONSTRAINT chemical_analysis_marker_limit_check CHECK (((upper_limit IS NOT NULL) = (marker ~ '^\s*[<≤]'::text))),
+    CONSTRAINT chemical_analysis_marker_marker_check CHECK ((btrim(marker) <> ''::text)),
+    CONSTRAINT chemical_analysis_marker_upper_limit_check CHECK ((upper_limit > (0)::numeric))
+);
+
+
+--
+-- Name: TABLE chemical_analysis_marker; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON TABLE cau.chemical_analysis_marker IS 'The marker printed in an empty element cell of a chemical analysis, as in the analysis remarks (planning#97). upper_limit set: below that limit (the RDF gives it as the maximum); empty: another marker (no value in the RDF). Empty cell without a row: not detected.';
 
 
 --
@@ -496,10 +559,27 @@ CREATE TABLE cau.period (
     period_id integer NOT NULL,
     id_uuid uuid DEFAULT gen_random_uuid() NOT NULL,
     culture_id integer NOT NULL,
+    periodo_id text[],
+    remarks text,
     CONSTRAINT period_min_max_check CHECK ((min >= max)),
     CONSTRAINT period_period_de_check CHECK ((btrim(period_de) <> ''::text)),
-    CONSTRAINT period_period_en_check CHECK ((btrim(period_en) <> ''::text))
+    CONSTRAINT period_period_en_check CHECK ((btrim(period_en) <> ''::text)),
+    CONSTRAINT period_periodo_id_check CHECK (((periodo_id IS NULL) OR ((cardinality(periodo_id) > 0) AND (array_to_string(periodo_id, ' '::text) ~ '^p0[a-z0-9]{9}( p0[a-z0-9]{9})*$'::text) AND (cardinality(periodo_id) = array_length(regexp_split_to_array(array_to_string(periodo_id, ' '::text), ' '::text), 1)))))
 );
+
+
+--
+-- Name: COLUMN period.periodo_id; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON COLUMN cau.period.periodo_id IS 'PeriodO ids of the periods this phase is or is dated by (http://n2t.net/ark:/99152/<id>); NULL = none';
+
+
+--
+-- Name: COLUMN period.remarks; Type: COMMENT; Schema: cau; Owner: -
+--
+
+COMMENT ON COLUMN cau.period.remarks IS 'Public note on the phase (how its dates were derived, their limits); published as crm:P3_has_note; NULL = none';
 
 
 --
@@ -689,6 +769,12 @@ INSERT INTO cau.chemical_analysis (chemical_analysis_id, part_id, site_id, find_
 INSERT INTO cau.chemical_analysis (chemical_analysis_id, part_id, site_id, find_id, lab_id, literature_id, analysis_no_reported, cu, sn, pb, zn, bi, ag, sb, "as", fe, ni, co, mn, au, p, te, se, s, remarks, id_uuid, analysis_method_id) VALUES (84, 0, 1005, 84, NULL, 41, 'TR-8/4', 93, NULL, NULL, 0.001, NULL, 0.001, 0.0029, 4.93, 0.012, 0.0012, 0.00007, NULL, 0.00003, NULL, NULL, 0.0009, NULL, NULL, '9064f3e1-3e18-48ba-a9f0-13be09d7ecb4', 1);
 INSERT INTO cau.chemical_analysis (chemical_analysis_id, part_id, site_id, find_id, lab_id, literature_id, analysis_no_reported, cu, sn, pb, zn, bi, ag, sb, "as", fe, ni, co, mn, au, p, te, se, s, remarks, id_uuid, analysis_method_id) VALUES (88, 0, 1005, 88, NULL, 41, 'TR-8/8', 95, NULL, NULL, 0.0011, NULL, 0.0034, 0.0016, 4.05, 0.0837, 0.0025, 0.00008, NULL, 0.000009, NULL, NULL, 0.00006, NULL, NULL, '0a4d21ee-092d-449e-8d93-b7c3431ca348', 1);
 INSERT INTO cau.chemical_analysis (chemical_analysis_id, part_id, site_id, find_id, lab_id, literature_id, analysis_no_reported, cu, sn, pb, zn, bi, ag, sb, "as", fe, ni, co, mn, au, p, te, se, s, remarks, id_uuid, analysis_method_id) VALUES (89, 0, 1005, 89, NULL, 41, 'TR-8/9', 96, NULL, NULL, 0.0022, NULL, 0.0031, 0.0047, 3.77, 0.0035, 0.001, 0.00004, NULL, 0.000019, NULL, NULL, 0.00035, NULL, NULL, '3607d552-14c6-46a5-832e-b711a3171b21', 1);
+
+
+--
+-- Data for Name: chemical_analysis_marker; Type: TABLE DATA; Schema: cau; Owner: -
+--
+
 
 
 --
@@ -914,14 +1000,14 @@ INSERT INTO cau.part (part_id, part_de, part_en, remarks, id_uuid, code) VALUES 
 -- Data for Name: period; Type: TABLE DATA; Schema: cau; Owner: -
 --
 
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIC', 'Arslantepe VIC', 15, 2750, 2500, 38, 'da6081e3-c22c-43dc-99cf-9a2b834fca3f', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIB2', 'Arslantepe VIB2', 15, 2900, 2750, 53, '7d79372b-75ec-4c49-a8f7-0806fccd4b43', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIB1', 'Arslantepe VIB1', 15, 3000, 2900, 61, '561b5ede-c714-41f7-afc2-e7aa41cf175f', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 7', 'Tepe Gawra 7', 11, 3050, 2400, 63, '28287aff-a17e-4bf6-8f13-75ddb84a299a', 31);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VIA', 'Arslantepe VIA', 15, 3350, 3000, 68, '55526f31-ccc5-4c09-806f-c528a2d6f49e', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 8', 'Tepe Gawra 8', 11, 3750, 3600, 82, '0445fe50-49b2-433d-949b-5062a371994f', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Tepe Gawra 9', 'Tepe Gawra 9', 11, 3850, 3750, 85, '2a0eaaff-18d3-4aef-9f59-3a3431d28319', 30);
-INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id) VALUES ('Arslantepe VII', 'Arslantepe VII', 15, 3900, 3350, 87, 'b67708d0-02a7-4428-9d68-664111a537aa', 30);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIC', 'Arslantepe VIC', 15, 2750, 2500, 38, 'da6081e3-c22c-43dc-99cf-9a2b834fca3f', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIB2', 'Arslantepe VIB2', 15, 2900, 2750, 53, '7d79372b-75ec-4c49-a8f7-0806fccd4b43', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIB1', 'Arslantepe VIB1', 15, 3000, 2900, 61, '561b5ede-c714-41f7-afc2-e7aa41cf175f', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 7', 'Tepe Gawra 7', 11, 3050, 2400, 63, '28287aff-a17e-4bf6-8f13-75ddb84a299a', 31, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VIA', 'Arslantepe VIA', 15, 3350, 3000, 68, '55526f31-ccc5-4c09-806f-c528a2d6f49e', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 8', 'Tepe Gawra 8', 11, 3750, 3600, 82, '0445fe50-49b2-433d-949b-5062a371994f', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Tepe Gawra 9', 'Tepe Gawra 9', 11, 3850, 3750, 85, '2a0eaaff-18d3-4aef-9f59-3a3431d28319', 30, NULL, NULL);
+INSERT INTO cau.period (period_de, period_en, chronology_system_id, min, max, period_id, id_uuid, culture_id, periodo_id, remarks) VALUES ('Arslantepe VII', 'Arslantepe VII', 15, 3900, 3350, 87, 'b67708d0-02a7-4428-9d68-664111a537aa', 30, NULL, NULL);
 
 
 --
@@ -1021,6 +1107,22 @@ ALTER TABLE ONLY cau.analysis_method
 
 ALTER TABLE ONLY cau.chemical_analysis
     ADD CONSTRAINT chemical_analysis_id_uuid_key UNIQUE (id_uuid);
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_id_uuid_key; Type: CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_id_uuid_key UNIQUE (id_uuid);
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_pkey; Type: CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_pkey PRIMARY KEY (site_id, chemical_analysis_id, part_id, element_code);
 
 
 --
@@ -1455,10 +1557,31 @@ CREATE CONSTRAINT TRIGGER analysed_element_delete_trigger AFTER DELETE OR UPDATE
 
 
 --
+-- Name: analysed_element analysed_element_marker_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER analysed_element_marker_trigger AFTER DELETE OR UPDATE ON cau.analysed_element DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
+
+
+--
 -- Name: chemical_analysis chemical_analysis_analysed_element_trigger; Type: TRIGGER; Schema: cau; Owner: -
 --
 
 CREATE CONSTRAINT TRIGGER chemical_analysis_analysed_element_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_analysed_element();
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER chemical_analysis_marker_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis_marker DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
+
+
+--
+-- Name: chemical_analysis chemical_analysis_marker_value_trigger; Type: TRIGGER; Schema: cau; Owner: -
+--
+
+CREATE CONSTRAINT TRIGGER chemical_analysis_marker_value_trigger AFTER INSERT OR UPDATE ON cau.chemical_analysis DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION cau.check_chemical_analysis_marker();
 
 
 --
@@ -1570,6 +1693,22 @@ ALTER TABLE ONLY cau.chemical_analysis
 
 ALTER TABLE ONLY cau.chemical_analysis
     ADD CONSTRAINT chemical_analysis_literature_id_fkey FOREIGN KEY (literature_id) REFERENCES cau.literature(literature_id) DEFERRABLE;
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_analysis_fkey; Type: FK CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_analysis_fkey FOREIGN KEY (chemical_analysis_id, part_id, site_id) REFERENCES cau.chemical_analysis(chemical_analysis_id, part_id, site_id) ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+
+
+--
+-- Name: chemical_analysis_marker chemical_analysis_marker_element_code_fkey; Type: FK CONSTRAINT; Schema: cau; Owner: -
+--
+
+ALTER TABLE ONLY cau.chemical_analysis_marker
+    ADD CONSTRAINT chemical_analysis_marker_element_code_fkey FOREIGN KEY (element_code) REFERENCES cau.element(element_code) DEFERRABLE;
 
 
 --

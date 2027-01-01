@@ -8,7 +8,9 @@
 #   5. a snapshot that does not match its .json → no release;
 #   6. no released publication → no release;
 #   7. the live database's PG* variables reach only the snapshot stage;
-#   8. measure.py records peak memory and duration and passes the exit code on (also when killed).
+#   8. measure.py records peak memory and duration and passes the exit code on (also when killed);
+#   9. changed.py: same inputs → unchanged; a release date reached since the live release → changed, a
+#      later one or one the live release already had → not; a snapshot without release dates fails.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
@@ -99,3 +101,23 @@ assert [r["step"] for r in rows] == ["t-ok", "t-fail", "t-kill"], rows
 assert rows[0]["peak_rss_mb"] >= 50 and rows[1]["exit_code"] == 3 and rows[2]["exit_code"] == -9, rows
 PY
 echo "ok   8 measure.py: peak memory recorded, exit codes passed on"
+
+mkdir -p "$T/ch/scripts/stages" "$T/ch/out/snapshots" "$T/ch/out/release" "$T/ch/.cache/zotero"
+cp scripts/stages/changed.py "$T/ch/scripts/stages/"; echo 59 > "$T/ch/.cache/zotero/group-6765723.version"
+day() { date -u -d "$1 days" +%F; }
+decide() { # released_on of pub2, day the live release was made
+  { echo 'COPY cau.literature (literature_id, zotero_key, released_on) FROM stdin;'
+    printf '1\tpub1\t2026-01-01\n2\tpub2\t%s\n3\tpub3\t\\N\n' "$1"; echo '\.'; } > "$T/ch/out/snapshots/s.sql"
+  echo '{"sha256": "abc"}' > "$T/ch/out/snapshots/s.json"; ln -sfn s.sql "$T/ch/out/snapshots/latest.sql"
+  echo "{\"created\": \"$2T03:20:00Z\", \"source\": {\"sha256\": \"abc\"}, \"pipeline\": {\"commit\": null},
+    \"knowledge_graph\": {\"commit\": null}, \"zotero\": {\"library_version\": 59}}" > "$T/ch/out/release/manifest.json"
+  GIT_CEILING_DIRECTORIES="$T" KG="$T/nokg" python3 "$T/ch/scripts/stages/changed.py"
+}
+[[ $(decide "$(day 0)" "$(day -3)") == "changed: release date reached: pub2" ]] || { echo "FAIL 9: a release date reached is not seen"; exit 1; }
+[[ $(decide "$(day -1)" "$(day -3)") == "changed: release date reached: pub2" ]] || { echo "FAIL 9: a missed night is not made up for"; exit 1; }
+[[ $(decide "$(day 2)" "$(day -3)") == unchanged:* ]] || { echo "FAIL 9: released before its date"; exit 1; }
+[[ $(decide "$(day 0)" "$(day 0)") == unchanged:* ]] || { echo "FAIL 9: released twice"; exit 1; }
+[[ $(decide '\N' "$(day -3)") == unchanged:* ]] || { echo "FAIL 9: no date counts as reached"; exit 1; }
+echo "-- no literature" > "$T/ch/out/snapshots/s.sql"
+if (cd "$T" && KG="$T/nokg" python3 "$T/ch/scripts/stages/changed.py") > "$T/log" 2>&1; then echo "FAIL 9: a snapshot without release dates passed"; exit 1; fi
+echo "ok   9 a scheduled release date that has come → changed; future, already released or none → unchanged"

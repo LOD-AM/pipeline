@@ -54,7 +54,7 @@ the graph: say which triples change and why in the PR.
   `snapshot` and `publish` stages, release = released publications only, `out/internal/`.
 - Data LXC (owner, 2026-11-22): read-only role, Docker, first complete run by hand: full graph
   `canonical_sha256` `b82fc318…`, 331,903 triples, identical to the ingest dump's graph. The first attempt was
-  killed for lack of memory (exit 137 in the term check at 1 GB); the LXC now has 3 GB RAM + 1 GB swap. Scheduled run: `deploy/` (planning#6), installed by the owner with `deploy/install.sh`.
+  killed for lack of memory (exit 137 in the term check at 1 GB); the LXC got 3 GB RAM + 1 GB swap (3 GB swap since 2026-12-27; README "Memory"). Scheduled run: `deploy/` (planning#6), installed by the owner with `deploy/install.sh`.
 - Chain live since 2026-11-22 (planning#3): nightly run 03:17 → `deploy/run.sh` copies each release to
   `LODAM_PUBLISH_DIR` (/srv/lodam/release, world-readable) → webhook POST /lodam-release (bearer token,
   `{"manifest_sha256"}`) → the triplestore pulls with rsync over SSH (`rrsync -ro`, LOD-AM/triplestore
@@ -81,7 +81,7 @@ the graph: say which triples change and why in the PR.
 - SHACL with Jena 5.6.0 (`scripts/shacl.py`, jars from `shacl/pom.xml`; planning review 2026-11-25, section 6) instead of
   pySHACL, which took 34 of the 38 minutes of a run on the LXC and 1.3 GB: locally 13 s and 0.53 GB on the full graph (Java 17),
   the same results (graph `9dce1017…`, 0 violations, 2,097 warnings). `make test-fixture` check 4 compares both.
-  Peak memory of a run is now `check_terms` (~0.8 GB). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
+  Peak memory of a run is now `check_terms` (~0.8 GB then, ~2.2 GB at 1 million triples, 2026-12-26; ~1.9 GB since `KG_COMMIT` `a6e0eec`). Jena 6 needs Java 21; the image stays on Java 17 for Ontop.
 
 - Base IRI on w3id.org (planning#53, 2026-11-30): views, mapping and scripts mint `https://w3id.org/lod-am/id/`;
   every IRI changes, so the full graph's `canonical_sha256` changes on purpose (fixture: `32c70279…`, released file
@@ -90,10 +90,36 @@ the graph: say which triples change and why in the PR.
   `prism:doi`), authors/editors one string (`dc:creator`/`dc:contributor`), journal `prism:publicationName`; no person or
   journal IRIs. `KG_COMMIT` moved with it (knowledge-graph `266fe48`): each alone fails the other's checks. The full
   graph's `canonical_sha256` changes on purpose (fixture: `900fa268…`, 6,154 triples; only literature triples changed).
+- Phases (planning#74, 2026-12-19): `period.periodo_id` (ingest round 30) → `skos:closeMatch` to the PeriodO ARK,
+  `period.remarks` (round 31) → `crm:P3_has_note`. Needs both rounds in the live database before the views can run (the
+  fixture is rebuilt with them). With the columns empty the full graph is unchanged (checked on ingest's dump: `make compare`).
+- `KG_COMMIT` → knowledge-graph `23c5a4a` (2026-12-21): the pin `266fe48` predates the shapes for phases (PeriodO
+  `skos:closeMatch`, `P3_has_note`), so every run failed SHACL (7 violations) once round 30 was live (2026-12-20, 2026-12-21).
+- Markers of empty cells (planning#97, 2026-12-21): ingest's `cau.chemical_analysis_marker` (change set 2026-12-21_18,
+  a schema change the owner pastes). `measurement`: "<x" → `afx:AFX_0000675`, "≤x" → `afx:AFX_0000676` (maximum value
+  exclusive / inclusive, decimal on the measurement; knowledge-graph 577cc5d, which replaced `AFX_0000331` + blank node:
+  Ontop does not emit a blank node's own triples); any other marker → no measurement; an empty cell without a marker
+  stays `:not_detected`. The views need the table: merge only once change set 18 is in the live database. Fixture
+  rebuilt (table only, no rows; graph unchanged).
+- Object name as reported (planning#108, 2026-12-22): ingest's `find.type_as_reported` (change sets 2026-12-22_28, _29) →
+  `E41_Appellation` at `<find>/object_name_as_reported` (knowledge-graph 91ebbb4; `KG_COMMIT` moves with it). The view reads
+  the column through `to_jsonb`, so it also runs before the column exists: the merge order doesn't matter.
+- English titles (knowledge-graph#60, 2026-12-24): `literature.py` reads them from Zotero's "Extra": `English title: …` →
+  `dcterms:alternative`, `English title (translated for LOD-AM): …` → `rdfs:label` (both `@en`); with ", please check" they
+  stay out until the owner has checked them. The log counts those and names lines it does not understand. The full graph's
+  `canonical_sha256` changes on purpose (only these triples; the fixture is unchanged). `KG_COMMIT` stays: the pinned shapes
+  accept the triples, the shapes for English titles come with the next bump.
+- `KG_COMMIT` → knowledge-graph `a6e0eec` (2026-12-27): the term check needs less memory (knowledge-graph#61); new shapes: one
+  English title per publication, `fabio:Preprint`, a phase in at most one culture (as before, new wording). The graph is unchanged.
+- Surface and corrosion measurements (planning#128, 2026-12-27): ingest's `chemical_analysis.measured_material` (metal,
+  surface, corrosion) → the sample's `crm:P2_has_type` `:measured_surface` / `:measured_corrosion`, nothing for metal
+  (knowledge-graph 4c40eea; `KG_COMMIT` moves with it). The view reads the column through `to_jsonb`, so it also runs
+  before the column exists: the merge order with ingest doesn't matter.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
 LOD-AM = Linked Open Data for Ancient Metallurgy, a one-person research project (https://lod-am.net).
+Scope (owner, 2026-12-16): analyses of metal objects dated before the Iron Age; the transition from Bronze to Iron is in, the Iron Age and later are out (details: ingest `docs/decisions.md`).
 - `LOD-AM/knowledge-graph`: data model, vocabularies, converters, data. **Authority for all modelling rules** (`CONVENTIONS.md`).
 - `LOD-AM/triplestore`: Apache Jena Fuseki (Docker) that serves the knowledge graph.
 - `LOD-AM/ingest` (**private**): the owner's research database (dump), its checks and correction rounds; the database as a whole stays private until the owner says otherwise.

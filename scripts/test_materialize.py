@@ -132,7 +132,18 @@ for kind, pred in (("closeMatch", SKOS.closeMatch), ("broadMatch", SKOS.broadMat
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.type WHERE aat_match = '{kind}' "
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.type_group WHERE aat_match = '{kind}' "
                            f"UNION ALL SELECT id_uuid, aat_id FROM cau.find_class WHERE aat_match = '{kind}'")}
-    same(f"type AAT {kind}", exp, set(g.subject_objects(pred)))
+    same(f"type AAT {kind}", exp, {(a, b) for a, b in g.subject_objects(pred) if str(a).startswith(BASE + "type/")})
+# Phases (with min/max, as the view emits them): PeriodO matches (round 30) and remarks (round 31; planning#74)
+PHASES = "FROM cau.period z JOIN cau.culture USING (culture_id) JOIN cau.chronology_system USING (chronology_system_id) " \
+         "WHERE z.min IS NOT NULL AND z.max IS NOT NULL"
+same("phase PeriodO closeMatch (round 30)",
+     {(URIRef(f"{BASE}period/{u}"), URIRef(f"http://n2t.net/ark:/99152/{p}"))
+      for u, p in sql(f"SELECT z.id_uuid, unnest(z.periodo_id) {PHASES}")},
+     {(a, b) for a, b in g.subject_objects(SKOS.closeMatch) if str(a).startswith(BASE + "period/")})
+same("remarks of phases as notes (P3, round 31)",
+     {(URIRef(f"{BASE}period/{u}"), Literal(n))
+      for u, n in sql(f"SELECT z.id_uuid, btrim(z.remarks) {PHASES} AND btrim(coalesce(z.remarks, '')) <> ''")},
+     {(a, n) for a, n in g.subject_objects(CRM.P3_has_note) if str(a).startswith(BASE + "period/")})
 
 # Features: all, with labels; A2 exactly for those with finds; part of the site and the kurgan
 CRMA = Namespace("http://www.cidoc-crm.org/extensions/crmarchaeo/")
@@ -152,25 +163,25 @@ same("feature → kurgan", {(URIRef(f"{BASE}feature/{f}"), URIRef(f"{BASE}featur
          "ON p.site_id = f.site_id AND p.feature_id = f.part_of_feature_id")},
      {(a, b) for a, b in g.subject_objects(CRM.P46i_forms_part_of) if "/feature/" in str(b)})
 
-# Dating: features and site periods witness their phase only; the culture consists of its phases (ingest#17)
+# Dating: features and site periods witness their phase only, nothing if it is unknown (phase 0, no min/max); the culture consists of its phases (ingest#17)
 exp_dating = set()
-for kind, q in (("feature", "SELECT f.id_uuid, z.id_uuid FROM cau.feature f JOIN cau.period z USING (period_id)"),
+for kind, q in (("feature", "SELECT f.id_uuid, z.id_uuid FROM cau.feature f JOIN cau.period z USING (period_id) WHERE z.min IS NOT NULL"),
                 ("site", "SELECT s.id_uuid, z.id_uuid FROM cau.site_period p JOIN cau.site s USING (site_id) "
-                         "JOIN cau.period z USING (period_id)")):
+                         "JOIN cau.period z USING (period_id) WHERE z.min IS NOT NULL")):
     for u, z in sql(q):
         exp_dating.add((URIRef(f"{BASE}{kind}/{u}"), URIRef(f"{BASE}period/{z}")))
 same("dating (P8i_witnessed → phase)", exp_dating, set(g.subject_objects(CRM.P8i_witnessed)))
 phases = {(URIRef(f"{BASE}period/{z}"), URIRef(f"{BASE}culture/{c}")) for z, c in
-          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id)")}
+          sql("SELECT z.id_uuid, c.id_uuid FROM cau.period z JOIN cau.culture c USING (culture_id) WHERE z.min IS NOT NULL AND c.culture_id <> 0")}
 same("phase → culture (P9i)", phases, set(g.subject_objects(CRM.P9i_forms_part_of)) - {
      (a, b) for a, b in g.subject_objects(CRM.P9i_forms_part_of) if "/period/" not in str(a)})
 same("culture → phase (P9)", {(c, z) for z, c in phases}, set(g.subject_objects(CRM.P9_consists_of)))
 same("phase → chronology (skos:inScheme)", {(URIRef(f"{BASE}period/{z}"), URIRef(f"{BASE}chronology/{t}")) for z, t in
-     sql("SELECT z.id_uuid, t.id_uuid FROM cau.period z JOIN cau.chronology_system t USING (chronology_system_id)")},
+     sql("SELECT z.id_uuid, t.id_uuid FROM cau.period z JOIN cau.chronology_system t USING (chronology_system_id) WHERE z.min IS NOT NULL")},
      {(a, b) for a, b in g.subject_objects(SKOS.inScheme) if "/chronology/" in str(b)})
 same("periods (period, E4 with time-span)", iris("period", "SELECT id_uuid FROM cau.period WHERE min IS NOT NULL AND max IS NOT NULL"),
      {s for s in g.subjects(RDF.type, CRM.E4_Period) if "/period/" in str(s)})
-same("cultures (E4)", iris("culture", "SELECT id_uuid FROM cau.culture"),
+same("cultures (E4)", iris("culture", "SELECT id_uuid FROM cau.culture WHERE culture_id <> 0"),
      {s for s in g.subjects(RDF.type, CRM.E4_Period) if "/culture/" in str(s)})
 for u, lo, hi in sql("SELECT id_uuid, trim_scale(min)::text, trim_scale(max)::text FROM cau.period WHERE min IS NOT NULL"):
     ts = URIRef(f"{BASE}period/{u}/time_span")
@@ -202,15 +213,17 @@ same("finds in a feature (AP21i)", {(URIRef(f"{BASE}find/{u}"), URIRef(f"{BASE}f
 same("finds at the site's place (P53)", {(URIRef(f"{BASE}find/{u}"), URIRef(f"{BASE}site/{s}/location")) for u, s in
      sql("SELECT x.id_uuid, s.id_uuid FROM cau.find x JOIN cau.site s USING (site_id) WHERE x.feature_id IS NULL")},
      {(a, b) for a, b in g.subject_objects(CRM.P53_has_former_or_current_location) if a in finds})
-OLD, DRAW = URIRef(BASE + "old_identifier"), URIRef(BASE + "drawing_number")
-for u, old, drawing, note in [r + [""] * (4 - len(r)) for r in sql(
+OLD, DRAW, NAME = URIRef(BASE + "old_identifier"), URIRef(BASE + "drawing_number"), URIRef(BASE + "object_name_as_reported")
+for u, old, drawing, name, note in [r + [""] * (5 - len(r)) for r in sql(
         # reported numbers only; "-" = the publication gives none (owner, planning#27 round 4)
         "SELECT x.id_uuid, coalesce(nullif(nullif(btrim(x.find_no_reported), ''), '-'), ''), "
         "CASE WHEN nullif(btrim(x.drawing_no_reported), '') <> coalesce(nullif(btrim(x.find_no_reported), ''), '') THEN btrim(x.drawing_no_reported) ELSE '' END, "
+        # the object name as reported (planning#108); a database from before the column has none
+        "coalesce(nullif(btrim(to_jsonb(x) ->> 'type_as_reported'), '-'), ''), "
         "coalesce(nullif(btrim(x.remarks), ''), '') FROM cau.find x")]:
     f = URIRef(f"{BASE}find/{u}")
     ids = {(g.value(i, CRM.P2_has_type), str(g.value(i, CRM.P190_has_symbolic_content))) for i in g.objects(f, CRM.P1_is_identified_by)}
-    exp = ({(OLD, old)} if old else set()) | ({(DRAW, drawing)} if drawing else set())
+    exp = ({(OLD, old)} if old else set()) | ({(DRAW, drawing)} if drawing else set()) | ({(NAME, name)} if name else set())
     if ids != exp:
         errors.append(f"{f}: identifiers {ids}, source {exp}")
     notes = [str(n) for n in g.objects(f, CRM.P3_has_note)]
@@ -236,6 +249,10 @@ same("analysis identifiers (dcterms:identifier = analysis_no_reported, none for 
      "UNION ALL SELECT id_uuid, btrim(analysis_no_reported) FROM cau.lead_isotope_analysis WHERE nullif(nullif(btrim(analysis_no_reported), ''), '-') IS NOT NULL")},
      {(a, n) for a, n in g.subject_objects(DCT.identifier) if str(a).startswith(BASE + "analysis/")})
 same("samples (S13), one per analysis", {URIRef(f"{a}/sample") for a in analyses}, set(g.subjects(RDF.type, CRMS.S13_Sample)))
+# surface or corrosion instead of metal (planning#128); a database from before the column has neither
+same("samples of a surface or of corrosion (P2)", {(URIRef(f"{BASE}analysis/{u}/sample"), URIRef(f"{BASE}measured_{m}")) for u, m in sql(
+     "SELECT id_uuid, to_jsonb(c) ->> 'measured_material' FROM cau.chemical_analysis c WHERE to_jsonb(c) ->> 'measured_material' <> 'metal'")},
+     {(s, t) for s, t in g.subject_objects(CRM.P2_has_type) if str(s).endswith("/sample")})
 same("analysis → sample (has input)", {(a, URIRef(f"{a}/sample")) for a in analyses}, set(g.subject_objects(AFX.AFX_0000399)))
 same("analysis → lab", {(URIRef(f"{BASE}analysis/{a}"), URIRef(f"{BASE}lab/{l}")) for a, l in sql(
      "SELECT a.id_uuid, l.id_uuid FROM (SELECT id_uuid, lab_id FROM cau.chemical_analysis UNION ALL SELECT id_uuid, lab_id FROM cau.lead_isotope_analysis) a "
@@ -245,7 +262,12 @@ rows = sql("SELECT c.id_uuid, c.literature_id, coalesce(m.code, ''), " + ", ".jo
            + " FROM cau.chemical_analysis c JOIN cau.find x USING (site_id, find_id) LEFT JOIN cau.material m ON m.material_id = x.material_id")
 # which elements each publication analysed: the owner's list (cau.analysed_element, planning#27 round 3)
 analysed = {(r[0], r[1]) for r in sql("SELECT literature_id, element_code FROM cau.analysed_element")}
-exp_value, exp_nd = {}, set()
+# printed markers of empty cells (cau.chemical_analysis_marker, ingest planning#97): "<x" / "≤x" = the upper limit only,
+# any other marker = no measurement at all
+markers = {(u, e): (lim, mk.lstrip().startswith("≤")) for u, e, lim, mk in sql(
+    "SELECT c.id_uuid, m.element_code, coalesce(m.upper_limit::text, ''), m.marker FROM cau.chemical_analysis_marker m "
+    "JOIN cau.chemical_analysis c USING (chemical_analysis_id, part_id, site_id)")}
+exp_value, exp_nd, exp_limit = {}, set(), {}
 for r in rows:
     for i, e in enumerate(ELEMENTS):
         v = r[3 + i]
@@ -255,15 +277,25 @@ for r in rows:
         if v != "-":
             exp_value[m] = v                          # as reported
         elif (r[1], e) in analysed:
-            exp_nd.add(m)                             # not detected
+            lim, inclusive = markers.get((r[0], e), (None, False))
+            if lim:
+                exp_limit[m] = (lim, inclusive)      # below a limit
+            elif lim is None:
+                exp_nd.add(m)                         # not detected
+            # else: another marker (main component, traces, ">x"): no measurement
 measurements = set(g.subjects(RDF.type, AFR.AFR_0002099))
-same("element measurements (mass fraction)", set(exp_value) | exp_nd, measurements)
+same("element measurements (mass fraction)", set(exp_value) | exp_nd | set(exp_limit), measurements)
+same("measurements below a limit (maximum value exclusive \"<x\" / inclusive \"≤x\")",
+     {(m, AFX.AFX_0000676 if inc else AFX.AFX_0000675, lim) for m, (lim, inc) in exp_limit.items()},
+     {(m, p, str(o)) for p in (AFX.AFX_0000675, AFX.AFX_0000676) for m, o in g.subject_objects(p)})
 same("measurements with a value", set(exp_value), set(g.subjects(QUDT.numericValue, None)) & measurements)
 same("measurements not detected", exp_nd, set(g.subjects(CRM.P2_has_type, URIRef(BASE + "not_detected"))))
 bad = [m for m, v in exp_value.items() if str(g.value(m, QUDT.numericValue)) != v]
 if bad:
     errors.append(f"{len(bad)} values differ from the source, e.g. {bad[:2]}")
-if any(str(m).endswith("/cu") for m in measurements):
+# Cu of other objects (e.g. a tin-lead find) is published as reported; only copper-base Cu must be absent
+copper_cu = {URIRef(f"{BASE}analysis/{r[0]}/cu") for r in rows if r[2] == "copper_base"}
+if copper_cu & measurements:
     errors.append("Cu measurement of a copper-base object emitted")
 RATIOS = [("pb206_pb204", "pb206_204"), ("pb207_pb204", "pb207_204"), ("pb208_pb204", "pb208_204"),
           ("pb207_pb206", "pb207_206"), ("pb208_pb206", "pb208_206"), ("pb204_pb206", "pb204_206")]

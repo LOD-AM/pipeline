@@ -27,20 +27,22 @@ the owner's data decisions and correction rounds in the private LOD-AM/ingest.
 | `fetch` | internet | Zotero group 6765723 → `.cache/zotero/` (+ library version); Ontop CLI + JDBC (Maven Central) → `.cache/ontop/<hash of pom.xml>/`; CRM/AFO/FaBiO → knowledge-graph `.cache/` (all built into the image) |
 | `snapshot` | the database | live database, schema `cau` → `out/snapshots/<UTC time>.sql` + `.json` (sha256, time, server version), `latest.sql` points to it; an unchanged database is not stored twice |
 | `materialize` | nothing | snapshot (or `DUMP=<file>`) → throwaway PostgreSQL 16 + PostGIS (127.0.0.1:5498) → `mapping/views.sql` → R2RML → Ontop → `out/.build/ontop.ttl`, skip report |
-| `enrich` | nothing | + FaBiO records of the cited literature from the Zotero snapshot → `out/.build/lod-am.ttl` |
+| `enrich` | nothing | + FaBiO records of the cited literature from the Zotero snapshot, with their English titles from Zotero's "Extra" (`scripts/literature.py`) → `out/.build/lod-am.ttl` |
 | `check` | nothing | knowledge-graph `tools/check_terms.py`, SHACL with knowledge-graph's shapes (Jena, `scripts/shacl.py`), `scripts/test_materialize.py` → `checks.json` only if all pass |
 | `publish` | nothing | each released publication: `scripts/export_publication.py` (one parse of the full graph for all of them) (its finds and analyses and what they point to, with a privacy guard), checked again → `out/.build/published/` |
 | `package` | nothing | → `out/release/` and `out/internal/`, each swapped in with one rename; the previous ones stay as `*.prev/` |
 
 `make release` = materialize → enrich → check → publish → package; it runs offline. A failed stage
 or check leaves `out/release/` and `out/internal/` as they were, and an empty result is never
-packaged. A full run on ~330,000 triples takes about 40 minutes on the data LXC (2 cores; SHACL alone ~32 min,
-on one core) and about 12 minutes on a faster machine.
+packaged. A full run on about 1 million triples takes
+about 56 minutes on the data LXC (2026-12-27), 44 of them for the single publications (`publish`).
 
 **Which publications are released** is decided in the database: `cau.literature.released_on`
 (a date; planning#27 round 3): set and not in the future = released, a future date schedules the
-release (currently `hauptmann2002chemical`, released on 2026-11-17). The history is in ingest
+release: the first nightly run on or after that date makes it, also if nothing else changed. The history is in ingest
 `docs/decisions.md`.
+A released publication without analyses (only cited, e.g. as the source of a chronology) gets no file of its own; the
+run lists it. If the database has analyses for it and the graph has none, the run fails.
 
 **manifest.json** (`out/release/`) traces every file to its inputs: the snapshot (sha256, time),
 the pipeline commit and image, the knowledge-graph commit, the Zotero library version, and per
@@ -86,11 +88,14 @@ per changed database; delete old snapshots by hand when they are no longer neede
 Handing the release to the triplestore: planning#7.
 
 ## Memory
-The checks hold the whole graph in memory (rdflib). Measured with 331,903 triples: SHACL peaks at
-**~1.3 GB** (9 min), the term check, export and package at 0.6–0.8 GB, the throwaway Postgres ~0.2 GB.
-The data LXC needs **3 GB RAM + 1 GB swap** today (with the live Postgres); too little shows as
-`Killed` and exit code 137. Rule of thumb: ~4 GB of SHACL peak per million triples, growing with
-the database, not with the number of released publications. Every release records the peak per
+The checks hold the whole graph in memory (rdflib). Measured on the data LXC with about 1 million triples
+(2026-12-25 to 27): the term check peaks at ~2.2 GB (**~1.9 GB** since knowledge-graph `a6e0eec`), the export at ~1.8 GB, SHACL (Jena) at 0.7–0.9 GB; elsewhere
+`test_materialize` and `package` at ~1.8 GB and Ontop at ~0.6 GB. The LXC has **3 GB RAM + 3 GB swap** (2026-12-27), with the
+live Postgres on it; too little shows as `Killed` and exit code 137. Rule of thumb: ~1.9 GB of term check peak per
+million triples, growing with the database, not with the number of released publications. Swap makes a run slower,
+which is fine (owner, 2026-12-27) as long as it stays within the 8 hours of `lodam-pipeline.service` (`TimeoutStartSec`); more
+RAM is needed when runs get killed or come near that limit. SHACL's own limit, 1 GB of Java heap
+(`LODAM_SHACL_HEAP`), is far away: the same graph also passes with 300 MB. Every release records the peak per
 step in `out/internal/manifest.json` (`resources`), so the trend is visible run by run.
 
 ## Elsewhere (owner's machine, with a dump file)

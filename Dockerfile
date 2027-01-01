@@ -22,12 +22,12 @@ RUN mvn -q -f /build/shacl/pom.xml dependency:copy-dependencies -DoutputDirector
  && ls /opt/jena/lib/jena-shacl-*.jar /opt/jena/lib/slf4j-nop-*.jar
 
 # Java runtime for Ontop and Jena
-FROM eclipse-temurin:17.0.21.1_2-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f AS jre
+FROM eclipse-temurin:17.0.21.1_2-jre@sha256:7b3f930567d8ba7b2abb76dda6a57a4ee8d626e561358e59913dd10a86284acf AS jre
 
 # PostgreSQL 16 + PostGIS 3.6 (Debian trixie); materialize loads the dump into a throwaway cluster.
 # (16-3.5 is still Debian bullseye, whose PostgreSQL apt repository is gone.)
-FROM postgis/postgis:16-3.7@sha256:c493152a135059753aef4d8db20c9c55a11aaeae0768e8d7710c23df47be89f2
-ARG KG_COMMIT=266fe4868f750ad61167132f3763c9b0e71c0334
+FROM postgis/postgis:16-3.7@sha256:47f2377625000f2f57b7bd270edba0c0fbb5ddd3b32dc61f7f181f1d90eda6e4
+ARG KG_COMMIT=4c40eea5e841f59e73a818fe36f1b39d6f5cd21a
 ARG KG_REPO=https://github.com/LOD-AM/knowledge-graph
 
 RUN apt-get update \
